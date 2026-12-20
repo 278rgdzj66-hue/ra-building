@@ -5,20 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>R&amp;A Building</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-tight-normal-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-tight-normal-cyrillic.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-normal-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-normal-cyrillic.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-italic-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-italic-cyrillic.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
   :root {
-    --paper: #f4f1ea; --card: #fbf9f4; --ink: #1f1d1a; --muted: #6b655c; --faint: #9a948a;
-    --line: #e3ddd1; --accent: #9e4831; --dark: #22201c; --sand: #e2cfae; --soft: #ece6db;
+    --paper: #f3efe8; --card: #faf6f0; --ink: #282322; --muted: #6c605b; --faint: #726660;
+    --line: #d3cac1; --accent: #7b3d47; --dark: #622e36; --sand: #f5e3d4; --soft: #e9e3da;
     --serif: "Cormorant Garamond", Georgia, serif; --mono: ui-monospace, Menlo, monospace;
     --h: var(--tg-viewport-stable-height, 100vh);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; background: var(--paper); color: var(--ink); font: 14px/1.45 Inter, system-ui, sans-serif; overflow: hidden; }
+  html, body { height: 100%; background: var(--paper); color: var(--ink); font: 14px/1.45 "Inter Tight", system-ui, sans-serif; overflow: hidden; }
   .app { position: relative; height: var(--h); max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; }
-  .viewport { position: relative; flex: 1; overflow: hidden; }
-  .screen { position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(.22,1,.36,1); }
-  .screen.on { opacity: 1; pointer-events: auto; }
+  .viewport { position: relative; flex: 1; min-height: 0; overflow: clip; }
+  .screen { visibility: hidden; position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(.22,1,.36,1); }
+  .screen.on { visibility: visible; opacity: 1; pointer-events: auto; }
   .scroll { position: absolute; inset: 0; overflow-y: auto; padding: 0 16px 112px; font-variant-numeric: tabular-nums; -webkit-overflow-scrolling: touch; }
 
   .eyebrow { font: 400 12px var(--mono); color: var(--faint); }
@@ -28,38 +33,46 @@
   .sub { margin-top: 24px; font-size: 12px; color: var(--faint); }
   .sub + * { margin-top: 8px !important; }
 
-  .hero { position: relative; margin: 0 -16px; padding: 24px 20px 20px; overflow: hidden; }
-  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%;
-                 -webkit-mask-image: linear-gradient(100deg, transparent 40%, #000 80%); mask-image: linear-gradient(100deg, transparent 40%, #000 80%); }
-  .hero > *:not(canvas) { position: relative; }
-  .logo { font: 600 40px/1 var(--serif); margin-bottom: 16px; } .logo i { color: var(--accent); font-weight: 500; margin: 0 -2px; }
-  .hero h1 { margin: 6px 0 8px; }
+  .hero { padding: 20px 0 12px; }
+  .logo { font: 600 26px/1 var(--serif); letter-spacing: -.04em; }
+  .logo i { color: var(--accent); font-weight: 500; }
+  .hero-title { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
+  .hero h1 { font: 500 clamp(40px, 12.6vw, 68px)/.92 var(--serif); letter-spacing: -.045em; }
+  .hero em { color: var(--accent); }
+  .hero img { width: 41%; height: auto; mix-blend-mode: multiply; }
+  .hero .lead { text-wrap: balance; }
+  .hero .price { margin-top: 6px; font-weight: 500; color: var(--accent); }
+  .rowlink.tap a { color: var(--accent); font-weight: 500; }
+  #s-works > .scroll, #s-calc > .scroll { bottom: 82px; padding-bottom: 20px; }
+  #s-home .scroll { padding-bottom: 24px; }
+  @media (max-width: 360px) {
+    .rowlink.tap { font-size: 12px; }
+  }
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-  .tiles .tile:not(.wide) { padding: 12px; min-height: 96px; gap: 12px; }
-  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+  .tiles .tile:not(.wide) { padding: clamp(8px, 3vw, 12px); min-height: 96px; gap: 8px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 16px; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
   .tile:active, .svc:active, .addon:active { transform: scale(.985); }
   .tile b { font-weight: 500; font-size: 15px; } .tile span { color: var(--muted); font-size: 13px; }
-  .tile.wide { grid-column: 1 / -1; min-height: 0; padding: 16px; flex-direction: row; align-items: center; gap: 12px; background: var(--dark); border-color: var(--dark); color: #f4f1ea; }
-  .tile.wide span { color: #b9b2a6; } .tile.wide .arrow { margin-left: auto; color: var(--sand); font-size: 18px; }
-  .ico { width: 32px; height: 32px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; color: var(--accent); }
+  .tile.wide { grid-column: 1 / -1; min-height: 0; padding: 14px; flex-direction: row; align-items: center; gap: 12px; background: var(--dark); border-color: var(--dark); color: #fffaf5; }
+  .tile.wide span { color: #ebd9d6; } .tile.wide .arrow { margin-left: auto; color: var(--sand); font-size: 18px; }
+  .ico { width: 32px; height: 32px; border-radius: 6px; background: var(--soft); display: grid; place-items: center; color: var(--accent); }
   .tile .ico { color: var(--accent); }  /* иначе цвет перебивает правило для подписей .tile span */
-  .tile.wide .ico { background: #34312c; color: var(--sand); }
+  .tile.wide .ico { background: #7b3d47; color: var(--sand); }
   .ico svg { width: 20px; height: 20px; }
   .tab svg { width: 23px; height: 23px; }
   /* Иконки Solar Bold Duotone: контур и полупрозрачная заливка одним цветом */
   #back { position: absolute; top: 12px; left: 12px; z-index: 6; display: none; align-items: center; gap: 2px; height: 32px; padding: 0 12px 0 8px;
           border-radius: 999px; border: 1px solid var(--line); background: rgba(251,249,244,.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-          font: 500 13px Inter; color: var(--ink); cursor: pointer; opacity: 0; transition: opacity .2s; }
+          font: 500 13px "Inter Tight"; color: var(--ink); cursor: pointer; opacity: 0; transition: opacity .2s; }
   #back svg { width: 16px; height: 16px; }
   #back.on { display: flex; opacity: 1; }
-  .app.has-back .screen > .scroll > h2:first-child { margin-top: 52px; }
+  .app.has-back .screen > .scroll { top: 50px; }
   .rowlink { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; padding: 12px 0; border-top: 1px solid var(--line); }
   .rowlink + .rowlink { margin-top: 0; }
   .rowlink.tap { min-height: 48px; cursor: pointer; touch-action: manipulation; transition: opacity .12s; } .rowlink.tap:active { opacity: .6; }
   .rowlink a { color: var(--ink); text-decoration: none; cursor: pointer; } .rowlink a b { font-weight: 500; } .rowlink a .arrow { color: var(--faint); margin-left: 4px; }
-  .app.has-back #proj > h2:first-child { margin-top: 52px; }
 
-  .svc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 8px; cursor: pointer; transition: transform .15s cubic-bezier(.22,1,.36,1); }
+  .svc { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 16px; margin-top: 8px; cursor: pointer; transition: transform .15s cubic-bezier(.22,1,.36,1); }
   .svc .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .svc b { font-weight: 500; font-size: 15px; } .svc .p { font-weight: 500; white-space: nowrap; }
   .group { margin-top: 24px; font-size: 12px; color: var(--faint); }
@@ -68,62 +81,86 @@
   .svc .term { margin-top: 8px; font-size: 12px; color: var(--faint); }
 
   .backdrop { position: absolute; inset: 0; background: rgba(31,29,26,.35); opacity: 0; pointer-events: none; z-index: 10; transition: opacity .3s; }
-  .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 82%; background: var(--paper); border-radius: 20px 20px 0 0; transform: translateY(100%); z-index: 11; transition: transform .4s cubic-bezier(.22,1,.36,1); }
-  .sheet-open .backdrop { opacity: 1; pointer-events: auto; } .sheet-open .sheet { transform: none; }
+  .sheet { visibility: hidden; position: absolute; left: 0; right: 0; bottom: 0; height: 82%; background: var(--paper); border-radius: 20px 20px 0 0; transform: translateY(100%); z-index: 11; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+  .sheet-open .backdrop { opacity: 1; pointer-events: auto; } .sheet-open .sheet { visibility: visible; transform: none; }
   .sheet .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--line); margin: 8px auto 0; }
   .sheet .scroll { top: 18px; padding-bottom: 100px; }
-  .list { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .list { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
   .list div { display: flex; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 14px; }
   .list div:first-child { border-top: 0; } .list .ok { justify-content: flex-start; gap: 0; } .list .ok::before { content: "✓"; color: var(--accent); margin-right: 8px; font-weight: 600; }
   .list .k { color: var(--muted); } .list .v { font-weight: 500; white-space: nowrap; }
-  .box { margin-top: 12px; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+  .box { margin-top: 12px; padding: 16px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); }
   .pline { margin-top: 4px; color: var(--faint); font-size: 14px; } .pline b { color: var(--accent); font-weight: 500; }
   .sheet h2 + .pline + .lead { margin-top: 12px; }
   .box span { color: var(--muted); font-size: 13px; } .box .sum { font: 600 22px var(--serif); color: var(--accent); margin-top: 2px; }
 
-  .cta { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 52px; border-radius: 12px; border: 0; background: var(--dark); color: #f4f1ea; font: 500 15px Inter; cursor: pointer; z-index: 5; }
+  .cta { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 52px; border-radius: 8px; border: 0; background: var(--dark); color: #fffaf5; font: 500 15px "Inter Tight"; cursor: pointer; z-index: 5; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .chip { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; cursor: pointer; transition: background .15s, color .15s; }
-  .chip.on { background: var(--dark); color: #f4f1ea; border-color: var(--dark); }
+  .chip.on { background: var(--dark); color: #fffaf5; border-color: var(--dark); }
   /* «Переслать расчёт»: тихая ссылка в конце калькулятора */
-  .share { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 24px; padding: 12px 0; border: 0; background: none; color: var(--muted); font: 500 14px Inter; cursor: pointer; }
+  #breakdown { margin-top: 16px; border-block: 1px solid var(--line); }
+  #breakdown summary { padding: 14px 0; cursor: pointer; color: var(--accent); font-weight: 500; }
+  #breakdown dl > div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
+  #breakdown dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #breakdown dl > div:last-child { padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; }
+  .share { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 24px; padding: 12px 0; border: 0; background: none; color: var(--muted); font: 500 14px "Inter Tight"; cursor: pointer; }
   .share svg { width: 18px; height: 18px; color: var(--accent); }
+  #booking-offer { background: var(--sand); padding: 12px; border-radius: 12px; }
+  #choose-booking[hidden] { display: none; }
+  #choose-booking { margin-top: 8px; background: var(--dark); color: white; border-radius: 8px; }
+  #variants .old { display: block; margin: 0; text-align: right; }
+  #types { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: inherit; font: inherit; }
+  #incl, #charges { line-height: 1.5; }
+  #invalid { padding: 12px; background: var(--sand); }
+  #invalid:not([hidden]) ~ #incl, #invalid:not([hidden]) ~ #incl ~ *, #s-calc:has(#invalid:not([hidden])) .calcbar { display: none !important; }
+  @media (max-width: 370px) {
+    #addons .addon { padding: 12px 9px; gap: 6px; }
+    .addon .n { min-width: 0; overflow-wrap: anywhere; }
+    .calcbar button { padding: 0 8px; font-size: 13px; }
+    .calcbar .sum { font-size: 22px; }
+  }
   .incl { margin-top: 12px; color: var(--muted); font-size: 13px; }
   .radio { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; position: relative; transition: border-color .2s; }
   .addon.on .radio { border-color: var(--accent); } .addon.on .radio::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--accent); }
-  .slider { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 12px; }
+  .slider { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 16px 16px 12px; }
   .slider .lab { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; } .slider .lab b { font-weight: 500; font-size: 15px; }
   .slider input { width: 100%; margin-top: 12px; accent-color: var(--accent); }
-  .addons { margin-top: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .addons { margin-top: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
   .addon { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); cursor: pointer; }
   .addon:first-child { border-top: 0; } .addon .n { flex: 1; font-size: 14px; } .addon .n small { display: block; color: var(--faint); font-size: 12px; line-height: 1.35; margin-top: 2px; } .addon .v { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  @media (width < 400px) {
+    #variants .addon { display: grid; grid-template-columns: minmax(0, 1fr) 22px; row-gap: 6px; }
+    #variants .v { grid-column: 1; }
+    #variants .radio { grid-column: 2; grid-row: 1 / 3; }
+  }
   .sw { width: 42px; height: 26px; border-radius: 13px; background: var(--soft); position: relative; flex: none; transition: background .2s; }
   .sw i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
   .addon.on .sw { background: var(--accent); } .addon.on .sw i { transform: translateX(16px); }
-  .calcbar { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 68px; border-radius: 20px; background: var(--dark); color: #f4f1ea;
+  .calcbar { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 68px; border-radius: 20px; background: var(--dark); color: #fffaf5;
              display: flex; align-items: center; padding: 0 8px 0 20px; z-index: 5; box-shadow: 0 8px 24px rgba(31,29,26,.18); }
   .calcbar .sum { font: 600 27px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
-  .calcbar .t s { color: #9a948a; }
+  .calcbar .t s { color: #ebd9d6; }
   /* цена и срок сжимаются, кнопка всегда в одну строку */
   .calcbar > div:first-child { min-width: 0; } .calcbar .sum, .calcbar .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .calcbar button { flex: none; white-space: nowrap; margin-left: 12px; }
-  .old { margin-right: 6px; color: var(--faint); font-weight: 400; } .calcbar .t { font-size: 12px; color: #b9b2a6; margin-top: 4px; }
-  .calcbar button { margin-left: auto; height: 52px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--sand); color: var(--dark); font: 500 14px Inter; cursor: pointer; }
+  .old { margin-right: 6px; color: var(--faint); font-weight: 400; } .calcbar .t { font-size: 12px; color: #ebd9d6; margin-top: 4px; }
+  .calcbar button { margin-left: auto; height: 52px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--sand); color: var(--dark); font: 500 14px "Inter Tight"; cursor: pointer; }
 
-  .proj { margin-top: 12px; padding: 16px; border-radius: 16px; background: var(--dark); color: #f4f1ea; }
-  .proj .eyebrow { color: #a69f93; } .proj h3 { font: 600 23px/1.1 var(--serif); margin-top: 6px; } .proj p { color: #b9b2a6; font-size: 13px; margin-top: 6px; }
-  .stages { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; opacity: .55; }
+  .proj { margin-top: 12px; padding: 16px; border-radius: 9px; background: var(--dark); color: #fffaf5; }
+  .proj .eyebrow { color: #ebd9d6; } .proj h3 { font: 600 23px/1.1 var(--serif); margin-top: 6px; } .proj p { color: #ebd9d6; font-size: 13px; margin-top: 6px; }
+  .stages { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 4px 16px; opacity: .55; }
   .stage { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
   .stage:first-child { border-top: 0; } .stage .dot { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; }
 
   /* Проекты: клиент смотрит свой проект, админ ведёт номера и этапы */
   .pin { margin-top: 16px; display: flex; gap: 8px; }
-  .pin input::placeholder { text-transform: none; font: 400 15px Inter; color: var(--faint); }
-  .pin input { flex: 1; min-width: 0; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 0 16px; font: 500 16px var(--mono); color: var(--ink); text-transform: uppercase; }
-  .pin button, .btn { height: 48px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--dark); color: #f4f1ea; font: 500 15px Inter; cursor: pointer; }
+  .pin input::placeholder { text-transform: none; font: 400 15px "Inter Tight"; color: var(--faint); }
+  .pin input { flex: 1; min-width: 0; height: 48px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); padding: 0 16px; font: 500 16px var(--mono); color: var(--ink); text-transform: uppercase; }
+  .pin button, .btn { height: 48px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--dark); color: #fffaf5; font: 500 15px "Inter Tight"; cursor: pointer; }
   .perr { margin-top: 8px; min-height: 20px; color: var(--accent); font-size: 13px; }
-  .tl { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; }
+  .tl { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 4px 16px; }
   .tl .row { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 14px; }
   .tl .stg + .stg { border-top: 1px solid var(--line); }
   .tl .n small { margin-left: 4px; font: 400 12px var(--mono); color: var(--faint); }
@@ -135,12 +172,12 @@
   .srow.done .sdot { background: var(--accent); border-color: var(--accent); }
   .srow.done .sdot::after { content: ""; width: 6px; height: 3px; border: 1.5px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
   .tl.edit .sdot { cursor: pointer; }
-  .srow input { flex: 1; min-width: 0; height: 32px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: 400 14px Inter; color: var(--ink); }
+  .srow input { flex: 1; min-width: 0; height: 32px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: 400 14px "Inter Tight"; color: var(--ink); }
   .sdel { width: 32px; height: 32px; border: 0; background: none; color: var(--faint); font-size: 18px; cursor: pointer; }
-  .sadd { margin-top: 4px; padding: 4px 0; border: 0; background: none; color: var(--accent); font: 500 13px Inter; cursor: pointer; }
+  .sadd { margin-top: 4px; padding: 4px 0; border: 0; background: none; color: var(--accent); font: 500 13px "Inter Tight"; cursor: pointer; }
   /* Подсказки: типовые подпункты, которых ещё нет у этапа, добавляются одним нажатием */
   .sugg { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-  .sugg button { height: 28px; padding: 0 10px; border-radius: 14px; border: 1px dashed var(--line); background: transparent; color: var(--muted); font: 400 12px Inter; cursor: pointer; }
+  .sugg button { height: 28px; padding: 0 10px; border-radius: 14px; border: 1px dashed var(--line); background: transparent; color: var(--muted); font: 400 12px "Inter Tight"; cursor: pointer; }
   .tl .dot { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; display: grid; place-items: center; transition: background .15s, border-color .15s; }
   .tl .done .dot { background: var(--accent); border-color: var(--accent); }
   .tl .done .dot::after { content: ""; width: 9px; height: 5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
@@ -152,19 +189,19 @@
   .tl input[type=date][value=""]:not(:focus) { opacity: .35; }
   .pay .bar, .ap .bar { margin-top: 12px; height: 4px; border-radius: 2px; background: var(--soft); overflow: hidden; }
   .pay .bar i, .ap .bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
-  .pay small { font: 400 14px Inter; color: var(--muted); }
+  .pay small { font: 400 14px "Inter Tight"; color: var(--muted); }
   .pay .sum { font-variant-numeric: lining-nums tabular-nums; }
-  .wide-btn { margin-top: 12px; width: 100%; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 500 15px Inter; cursor: pointer; }
+  .wide-btn { margin-top: 12px; width: 100%; height: 48px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 500 15px "Inter Tight"; cursor: pointer; }
   .wide-btn.sand { background: var(--sand); border-color: var(--sand); color: var(--dark); }
   .meta { margin-top: 12px; display: flex; justify-content: space-between; gap: 8px; padding: 0 4px; font-size: 14px; color: var(--muted); } .meta b { color: var(--ink); font-weight: 500; }
-  .note { margin-top: 12px; padding: 16px; border-radius: 16px; background: var(--soft); font-size: 14px; white-space: pre-line; }
+  .note { margin-top: 12px; padding: 16px; border-radius: 9px; background: var(--soft); font-size: 14px; white-space: pre-line; }
   .note span { display: block; font-size: 12px; color: var(--faint); margin-bottom: 4px; }
   /* «Ждём от вас»: что нужно от клиента, чтобы работа шла дальше */
-  .asks { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+  .asks { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 12px 16px; }
   .asks .ah { font-size: 12px; color: var(--faint); }
   .ask { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-top: 1px solid var(--line); font-size: 14px; }
   .ah + .ask { border-top: 0; }
-  .ask button { flex: none; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 500 13px Inter; cursor: pointer; }
+  .ask button { flex: none; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 500 13px "Inter Tight"; cursor: pointer; }
   .ask .sent { flex: none; font-size: 13px; color: var(--faint); }
   .asks .ahint { margin-top: 4px; font-size: 12px; color: var(--faint); }
   /* Тестовая версия: показ, ссылка, «Принять» или «Есть правки» */
@@ -173,34 +210,34 @@
   .paynote { margin-top: 8px; font-size: 12px; color: var(--faint); }
   .calcnote { margin-top: 4px; font-size: 13px; color: var(--faint); }
   .astate { flex: none; font-size: 12px; color: var(--accent); }
-  .f label { display: block; font: 400 13px Inter; color: var(--muted); margin-bottom: 4px; }
-  .ap { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 8px; cursor: pointer; transition: transform .15s cubic-bezier(.22,1,.36,1); }
+  .f label { display: block; font: 400 13px "Inter Tight"; color: var(--muted); margin-bottom: 4px; }
+  .ap { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 16px; margin-top: 8px; cursor: pointer; transition: transform .15s cubic-bezier(.22,1,.36,1); }
   .ap:active { transform: scale(.98); }
   .ap .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .ap .code { font: 400 12px var(--mono); color: var(--faint); } .ap b { font-weight: 500; font-size: 15px; } .ap .st { margin-top: 4px; font-size: 13px; color: var(--muted); }
-  .empty { margin-top: 24px; padding: 24px 16px; border: 1px dashed var(--line); border-radius: 16px; text-align: center; color: var(--muted); font-size: 14px; }
+  .empty { margin-top: 24px; padding: 24px 16px; border: 1px dashed var(--line); border-radius: 9px; text-align: center; color: var(--muted); font-size: 14px; }
   .f { margin-top: 12px; }
-  .f input, .f select, .f textarea { width: 100%; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); padding: 0 12px; font: 400 15px Inter; color: var(--ink); }
+  .f input, .f select, .f textarea { width: 100%; height: 44px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); padding: 0 12px; font: 400 15px "Inter Tight"; color: var(--ink); }
   .f textarea { height: 88px; padding: 12px; resize: none; line-height: 1.4; }
   .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .bind { margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: var(--soft); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-  .bind button, .link-btn { border: 0; background: none; color: var(--accent); font: 500 13px Inter; cursor: pointer; padding: 0; }
+  .bind { margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: var(--soft); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .bind button, .link-btn { border: 0; background: none; color: var(--accent); font: 500 13px "Inter Tight"; cursor: pointer; padding: 0; }
   .danger { display: block; margin: 24px auto 8px; font-size: 14px; }
   /* Подтверждение удаления: карточка снизу, кнопка оживает только после ввода номера */
   .confirm { position: absolute; left: 0; right: 0; bottom: 0; z-index: 11; background: var(--paper); border-radius: 20px 20px 0 0; padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
              transform: translateY(100%); transition: transform .4s cubic-bezier(.22,1,.36,1); }
   .confirm-open .backdrop { opacity: 1; pointer-events: auto; } .confirm-open .confirm { transform: none; }
-  .confirm h3 { font: 500 20px/1.2 Inter; margin: 16px 0 8px; }
+  .confirm h3 { font: 500 20px/1.2 "Inter Tight"; margin: 16px 0 8px; }
   .confirm p { color: var(--muted); margin: 0 0 8px; }
   .confirm .warn { color: var(--ink); }
   .confirm label { display: block; color: var(--muted); font-size: 13px; margin: 16px 0 8px; }
-  .confirm input { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 0 12px; font: 500 16px Inter; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .confirm input { width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); padding: 0 12px; font: 500 16px "Inter Tight"; font-variant-numeric: tabular-nums; color: var(--ink); }
   .confirm input:focus { outline: none; border-color: var(--faint); }
-  .confirm .go { width: 100%; height: 48px; margin-top: 16px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font: 500 15px Inter; cursor: pointer; transition: opacity .15s; }
+  .confirm .go { width: 100%; height: 48px; margin-top: 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: 500 15px "Inter Tight"; cursor: pointer; transition: opacity .15s; }
   .confirm .go:disabled { opacity: .35; cursor: default; }
-  .confirm .no { width: 100%; height: 44px; margin-top: 4px; border: 0; background: none; color: var(--ink); font: 500 15px Inter; cursor: pointer; }
+  .confirm .no { width: 100%; height: 44px; margin-top: 4px; border: 0; background: none; color: var(--ink); font: 500 15px "Inter Tight"; cursor: pointer; }
   .toast { position: absolute; left: 50%; bottom: 84px; z-index: 20; width: max-content; max-width: calc(100% - 32px); transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
-           padding: 12px 16px; border-radius: 12px; background: var(--dark); color: #f4f1ea; font-size: 14px; transition: opacity .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1); }
+           padding: 12px 16px; border-radius: 8px; background: var(--dark); color: #fffaf5; font-size: 14px; transition: opacity .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1); }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .tabs { flex: none; display: flex; border-top: 1px solid var(--line); background: var(--card); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
   .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: var(--faint); cursor: pointer; padding: 4px 0; }
@@ -215,6 +252,16 @@
   .intro .tiles .tile:nth-child(4) { animation-delay: .09s; }
   .intro .rowlink { animation-delay: .12s; }
   @media (prefers-reduced-motion: reduce) { .intro .tile, .intro .rowlink { animation: none; } }
+
+  #s-works article { margin-top: 14px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  #s-works video { display: block; width: 100%; max-height: 58vh; aspect-ratio: 9/16; margin: 12px auto 0; background: #151411; border-radius: 9px; }
+  #s-works summary { cursor:pointer; color:var(--accent); font-weight:500; padding:12px 0 4px; }
+  #s-works header { display: grid; grid-template-columns: 1fr 30%; align-items: center; gap: 8px; }
+  #s-works img { width: 100%; height: auto; }
+  #s-works .eyebrow { color: var(--accent); }
+  #s-works h3 { margin-top: 5px; font: 600 24px/1.05 var(--serif); }
+  #s-works p { margin-top: 12px; color: var(--muted); }
+  #s-works:not(.on) .cta { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -222,21 +269,48 @@
   <div class="viewport">
     <button id="back" aria-label="Назад"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 5L9 12L15 19"/></svg>Главная</button>
     <section class="screen on intro" id="s-home"><div class="scroll">
-      <div class="hero"><canvas id="pattern"></canvas>
-        <div class="logo">R<i>&amp;</i>A</div>
-        <div class="eyebrow">Веб-студия</div>
-        <h1>От сырой идеи до готового решения</h1>
-        <p class="lead">Сайты, приложения, Telegram-боты и логотипы для бизнеса.</p>
+      <div class="hero">
+        <div class="logo">R<i>&amp;</i>A Building</div>
+        <div class="hero-title">
+          <h1>Дизайн и<br><em>разработка</em></h1>
+          <img src="art/knot-light.webp" width="480" height="403" alt="">
+        </div>
+        <p class="lead">Сайты, приложения, Telegram‑боты и логотипы для бизнеса.</p>
+        <p class="price">Лендинг от 24&nbsp;000&nbsp;₽</p>
       </div>
       <div class="tiles">
         <div class="tile wide" data-go="calc"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12C22 7.28595 22 4.92893 20.5355 3.46447C19.0711 2 16.714 2 12 2C7.28595 2 4.92893 2 3.46447 3.46447C2 4.92893 2 7.28595 2 12C2 16.714 2 19.0711 3.46447 20.5355Z" opacity=".5"/><path fill="currentColor" fill-rule="evenodd" d="M8 5.75C8.41421 5.75 8.75 6.08579 8.75 6.5L8.75 7.75002H10C10.4142 7.75002 10.75 8.0858 10.75 8.50002C10.75 8.91423 10.4142 9.25002 10 9.25002H8.75V10.5C8.75 10.9142 8.41421 11.25 8 11.25C7.58579 11.25 7.25 10.9142 7.25 10.5L7.25 9.25002L6 9.25002C5.58579 9.25002 5.25 8.91423 5.25 8.50002C5.25 8.0858 5.58579 7.75002 6 7.75002H7.25L7.25 6.5C7.25 6.08579 7.58579 5.75 8 5.75ZM13.25 8.5C13.25 8.08579 13.5858 7.75 14 7.75H18C18.4142 7.75 18.75 8.08579 18.75 8.5C18.75 8.91421 18.4142 9.25 18 9.25H14C13.5858 9.25 13.25 8.91421 13.25 8.5ZM13.25 14.5C13.25 14.0858 13.5858 13.75 14 13.75H18C18.4142 13.75 18.75 14.0858 18.75 14.5C18.75 14.9142 18.4142 15.25 18 15.25H14C13.5858 15.25 13.25 14.9142 13.25 14.5ZM5.96967 13.9697C6.26256 13.6768 6.73744 13.6768 7.03033 13.9697L8.00001 14.9394L8.96967 13.9697C9.26256 13.6768 9.73744 13.6768 10.0303 13.9697C10.3232 14.2626 10.3232 14.7375 10.0303 15.0304L9.06067 16L10.0303 16.9697C10.3232 17.2626 10.3232 17.7374 10.0303 18.0303C9.73742 18.3232 9.26255 18.3232 8.96966 18.0303L8.00001 17.0607L7.03034 18.0304C6.73745 18.3232 6.26258 18.3232 5.96968 18.0304C5.67679 17.7375 5.67679 17.2626 5.96968 16.9697L6.93935 16L5.96967 15.0304C5.67678 14.7375 5.67678 14.2626 5.96967 13.9697ZM13.25 17.5C13.25 17.0858 13.5858 16.75 14 16.75H18C18.4142 16.75 18.75 17.0858 18.75 17.5C18.75 17.9142 18.4142 18.25 18 18.25H14C13.5858 18.25 13.25 17.9142 13.25 17.5Z" clip-rule="evenodd"/></svg></span><div><b>Рассчитать стоимость</b><br><span>цена и срок за минуту</span></div><span class="arrow">›</span></div>
         <div class="tile" data-go="services"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="currentColor" opacity=".5"><path d="M17.5 13C19.6213 13 20.6818 13.0002 21.3408 13.6592C21.9998 14.3182 22 15.3787 22 17.5C22 19.6213 21.9998 20.6818 21.3408 21.3408C20.6818 21.9998 19.6213 22 17.5 22C15.3787 22 14.3182 21.9998 13.6592 21.3408C13.0002 20.6818 13 19.6213 13 17.5C13 15.3787 13.0002 14.3182 13.6592 13.6592C14.3182 13.0002 15.3787 13 17.5 13Z"/><path d="M6.5 2C8.62132 2 9.68181 2.00017 10.3408 2.65918C10.9998 3.31819 11 4.37868 11 6.5C11 8.62132 10.9998 9.68181 10.3408 10.3408C9.68181 10.9998 8.62132 11 6.5 11C4.37868 11 3.31819 10.9998 2.65918 10.3408C2.00017 9.68181 2 8.62132 2 6.5C2 4.37868 2.00017 3.31819 2.65918 2.65918C3.31819 2.00017 4.37868 2 6.5 2Z"/></g><path fill="currentColor" d="M6.5 13C8.62132 13 9.68181 13.0002 10.3408 13.6592C10.9998 14.3182 11 15.3787 11 17.5C11 19.6213 10.9998 20.6818 10.3408 21.3408C9.68181 21.9998 8.62132 22 6.5 22C4.37868 22 3.31819 21.9998 2.65918 21.3408C2.00017 20.6818 2 19.6213 2 17.5C2 15.3787 2.00017 14.3182 2.65918 13.6592C3.31819 13.0002 4.37868 13 6.5 13Z"/><path fill="currentColor" d="M17.5 2C19.6213 2 20.6818 2.00017 21.3408 2.65918C21.9998 3.31819 22 4.37868 22 6.5C22 8.62132 21.9998 9.68181 21.3408 10.3408C20.6818 10.9998 19.6213 11 17.5 11C15.3787 11 14.3182 10.9998 13.6592 10.3408C13.0002 9.68181 13 8.62132 13 6.5C13 4.37868 13.0002 3.31819 13.6592 2.65918C14.3182 2.00017 15.3787 2 17.5 2Z"/></svg></span><div><b>Услуги</b><br><span>что входит</span></div></div>
         <div class="tile" data-go="lead"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.796 18.204L21.512 2.488c-.988-.989-2.86-.364-6.606.884l-9.331 3.11c-2.082.694-3.123 1.041-3.439 1.804q-.112.271-.133.564c-.059.824.717 1.6 2.269 3.151l.283.283c.254.254.382.382.478.523c.19.28.297.607.31.945c.008.171-.019.35-.072.705c-.196 1.304-.294 1.956-.179 2.458c.114.495.362.938.704 1.289" clip-rule="evenodd"/><path fill="currentColor" d="m17.498 18.486l3.13-9.392c1.25-3.745 1.873-5.617.885-6.606L5.797 18.204c.348.356.794.617 1.296.74c.5.122 1.153.033 2.46-.144l.071-.01c.369-.05.553-.075.73-.064c.32.02.63.124.898.303c.147.099.278.23.541.493l.251.251c1.51 1.51 2.266 2.265 3.067 2.226c.22-.01.438-.062.64-.151c.734-.323 1.072-1.336 1.747-3.362" opacity=".5"/></svg></span><div><b>Заявка</b><br><span>в чате бота</span></div></div>
-        <div class="tile" data-go="channel"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M18.5116 10.827C18.5116 11.5657 17.8869 12.1645 17.1163 12.1645C16.3457 12.1645 15.7209 11.5657 15.7209 10.827C15.7209 10.0884 16.3457 9.48957 17.1163 9.48957C17.8869 9.48957 18.5116 10.0884 18.5116 10.827Z"/><path fill="currentColor" fill-rule="evenodd" d="M18.0363 6.28242C16.9766 6.14585 15.6225 6.14586 13.9129 6.14587H10.0871C8.37751 6.14586 7.02343 6.14585 5.9637 6.28242C4.87308 6.42297 3.99033 6.7191 3.29418 7.38638C2.59803 8.05366 2.28908 8.89979 2.14245 9.94518C1.99997 10.961 1.99999 12.2589 2 13.8975V13.9981C1.99999 15.6368 1.99997 16.9347 2.14245 17.9505C2.28908 18.9959 2.59803 19.842 3.29418 20.5093C3.99033 21.1766 4.87307 21.4727 5.9637 21.6132C7.02344 21.7498 8.37751 21.7498 10.0871 21.7498H13.9129C15.6225 21.7498 16.9766 21.7498 18.0363 21.6132C19.1269 21.4727 20.0097 21.1766 20.7058 20.5093C21.402 19.842 21.7109 18.9959 21.8575 17.9505C22 16.9347 22 15.6368 22 13.9981V13.8975C22 12.2589 22 10.961 21.8575 9.94518C21.7109 8.89979 21.402 8.05366 20.7058 7.38638C20.0097 6.7191 19.1269 6.42297 18.0363 6.28242ZM6.14963 7.60797C5.21373 7.72858 4.67452 7.95476 4.28084 8.33212C3.88716 8.70947 3.65119 9.22631 3.52536 10.1234C3.42443 10.8429 3.40184 11.7423 3.3968 12.9186L3.86764 12.5237C4.99175 11.5809 6.68596 11.635 7.74215 12.6474L11.7326 16.4723C12.1321 16.8553 12.7611 16.9075 13.2234 16.5961L13.5008 16.4092C14.8313 15.5129 16.6314 15.6168 17.8402 16.6596L20.2479 18.7366C20.3463 18.4725 20.4206 18.1575 20.4746 17.7723C20.6032 16.8559 20.6047 15.648 20.6047 13.9478C20.6047 12.2476 20.6032 11.0397 20.4746 10.1234C20.3488 9.22631 20.1128 8.70947 19.7192 8.33212C19.3255 7.95476 18.7863 7.72858 17.8504 7.60797C16.8944 7.48477 15.6343 7.48335 13.8605 7.48335H10.1395C8.36575 7.48335 7.10559 7.48477 6.14963 7.60797Z" clip-rule="evenodd"/><path fill="currentColor" d="M17.0876 3.36039C16.2278 3.24997 15.1331 3.24998 13.7685 3.25H10.6788C9.31412 3.24998 8.21942 3.24997 7.35961 3.36039C6.46924 3.47473 5.72689 3.71835 5.1381 4.28075C4.79853 4.6051 4.56983 4.97833 4.41406 5.39928C4.91826 5.16928 5.48831 5.03374 6.12833 4.95084C7.21271 4.81037 8.59827 4.81038 10.3476 4.81039H14.2624C16.0117 4.81038 17.3973 4.81037 18.4817 4.95084C19.0407 5.02325 19.5463 5.13581 20.0013 5.31638C19.8466 4.92917 19.6262 4.58365 19.3091 4.28075C18.7203 3.71835 17.978 3.47473 17.0876 3.36039Z" opacity=".5"/></svg></span><div><b>Работы</b><br><span>скоро</span></div></div>
+        <div class="tile" data-go="works"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="16" rx="4" fill="currentColor" opacity=".35"/><path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M3 12q9 4 18 0M12 13v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Работы</b><br><span>2 проекта</span></div></div>
       </div>
       <div class="rowlink tap" data-go="project"><span id="home-proj-l">Уже работаете с нами?</span><a><b id="home-proj-r">Мой проект</b><span class="arrow">›</span></a></div>
-      <div class="rowlink tap" data-go="manager"><span id="reply">Отвечаем в течение часа</span><a>@ra_studio_manager</a></div>
+      <div class="rowlink tap" data-go="manager"><span>Ежедневно с 9 до 22 по Москве<br><span id="reply">Отвечаем в течение часа</span></span><a>@ra_studio_manager</a></div>
+      <div class="rowlink tap" data-go="channel"><span>Наш канал</span><a href="https://t.me/ra_building" target="_blank" rel="noopener">@ra_building</a></div>
     </div></section>
+
+    <section class="screen" id="s-works">
+      <div class="scroll">
+        <h2>Работы</h2>
+        <article>
+          <header>
+            <div><span class="eyebrow">Каталог услуг</span><h3>KOLDMAN</h3></div>
+            <img src="works/benefit-price.webp" width="560" height="448" alt="">
+          </header>
+          <p>Показываем видеозаставку, меню на телефоне и каталог, который пересчитывает цены без перезагрузки.</p>
+          <details><summary>Смотреть сайт в работе · 0:46</summary><video data-movie="koldman" controls playsinline preload="none" aria-label="Как мы сделали сайт KOLDMAN"></video></details>
+        </article>
+        <article>
+          <header>
+            <div><span class="eyebrow">Онлайн-запись</span><h3>Кабинет психолога</h3></div>
+            <img src="works/benefit-series.webp" width="560" height="448" alt="">
+          </header>
+          <p>Психолог предлагает до 12 встреч, а клиент подтверждает все даты сразу. При переносе прежняя запись сохраняется, пока оба не согласуют новую дату.</p>
+          <details><summary>Смотреть сайт в работе · 0:54</summary><video data-movie="cabinet" controls playsinline preload="none" aria-label="Как устроен сайт психолога"></video></details>
+        </article>
+      </div>
+      <button type="button" class="cta" data-go="lead">Обсудить проект</button>
+    </section>
 
     <section class="screen" id="s-services"><div class="scroll">
       <h2>Услуги</h2><p class="lead">Нажмите, чтобы увидеть, что входит и что меняет цену</p>
@@ -245,12 +319,23 @@
 
     <section class="screen" id="s-calc"><div class="scroll">
       <h2>Расчёт стоимости</h2><p class="lead">Примерная цена по нашему прайсу. Точную назовём после созвона.</p>
-      <p class="calcnote">«Отправить в бот» передаёт расчёт менеджеру и ничего не списывает. Оплату обсуждаете с ним напрямую.</p>
-      <div class="sub">Что делаем</div><div id="types"></div>
+      <p class="calcnote">Заявку завершите в боте. Деньги не спишутся.</p>
+      <p class="incl" role="alert" id="invalid" hidden></p>
+      <div class="sub"><label for="types">Что хотите сделать?</label></div>
+      <select id="types"></select>
       <div class="incl" id="incl"></div>
-      <div class="slider" id="slider"><div class="lab"><span id="sl-name"></span><b id="sl-val"></b></div><input type="range" id="range"></div>
       <div id="vblock"><div class="sub">Вариант</div><div class="addons" id="variants"></div></div>
+      <div class="slider" id="slider"><div class="lab"><span id="sl-name"></span><b id="sl-val"></b></div><input type="range" id="range" aria-labelledby="sl-name"></div>
       <div id="ablock"><div class="sub">Дополнительно</div><div class="addons" id="addons"></div></div>
+      <div id="booking-offer" class="incl" hidden>
+        <span></span>
+        <button class="share" id="choose-booking">Выбрать пакет «Запись»</button>
+      </div>
+      <p class="incl" id="charges"></p>
+      <details id="breakdown">
+        <summary>Из чего складывается цена</summary>
+        <dl></dl>
+      </details>
       <button class="share" id="share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M9 12C9 13.3807 7.88071 14.5 6.5 14.5C5.11929 14.5 4 13.3807 4 12C4 10.6193 5.11929 9.5 6.5 9.5C7.88071 9.5 9 10.6193 9 12Z" opacity=".5"/><path fill="currentColor" d="M14 6.5C14 7.88071 15.1193 9 16.5 9C17.8807 9 19 7.88071 19 6.5C19 5.11929 17.8807 4 16.5 4C15.1193 4 14 5.11929 14 6.5Z"/><path fill="currentColor" d="M14 17.5C14 18.8807 15.1193 20 16.5 20C17.8807 20 19 18.8807 19 17.5C19 16.1193 17.8807 15 16.5 15C15.1193 15 14 16.1193 14 17.5Z"/><path fill="currentColor" fill-rule="evenodd" d="M14.3141 7.65103L8.44497 11.3192L7.65002 10.0473L13.5192 6.37903L14.3141 7.65103ZM8.44497 12.6808L14.3141 16.349L13.5192 17.621L7.65002 13.9527L8.44497 12.6808Z" clip-rule="evenodd" opacity=".5"/></svg>Переслать расчёт</button>
     </div><div class="calcbar"><div><div class="sum" id="sum"></div><div class="t" id="term"></div></div><button id="send">Отправить в бот ›</button></div></section>
 
@@ -271,10 +356,10 @@
 </div>
 
 <script>
-const BOT = 'ra_building_bot', CHANNEL = 'https://t.me/ra_building';
+const BOT = 'ra_building_bot';
 // Telegram держит старую копию приложения до 10 минут и дольше. При открытии сверяем версию
 // с version.json и, если вышла новая, перезагружаемся на свежую (данные Telegram в адресе сохраняются)
-const APP_VERSION = '2026-11-20.1';
+const APP_VERSION = '2026-12-21.1';
 fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
   if (v && v !== APP_VERSION && !sessionStorage.getItem('reloaded-' + v)) {
     sessionStorage.setItem('reloaded-' + v, '1');
@@ -289,24 +374,22 @@ const haptic = () => tg?.HapticFeedback?.selectionChanged?.();
 
 if (tg) {
   tg.ready(); tg.expand();
-  tg.setHeaderColor?.('#f4f1ea'); tg.setBackgroundColor?.('#f4f1ea'); tg.setBottomBarColor?.('#fbf9f4');
+  tg.setHeaderColor?.('#f3efe8'); tg.setBackgroundColor?.('#f3efe8'); tg.setBottomBarColor?.('#faf6f0');
 }
 
 // Открыть ссылку Telegram: внутри мини-приложения штатно, в браузере новой вкладкой
 function openTg(url) { tg?.openTelegramLink ? tg.openTelegramLink(url) : window.open(url, '_blank'); }
 
-// Когда отвечаем, по дням недели (0 – воскресенье), часы по Москве. Тот же график в боте (worker.js)
-const SCHEDULE = { 0: [10, 18], 1: [9, 22], 2: [9, 22], 3: [9, 22], 4: [9, 22], 5: [9, 22], 6: [9, 22] };
+// Ежедневно по Москве
 function replyText() {
-  const m = new Date(Date.now() + 3 * 3600e3), day = m.getUTCDay(), h = m.getUTCHours();
-  const [from, to] = SCHEDULE[day];
+  const h = new Date(Date.now() + 3 * 3600e3).getUTCHours(), from = 9, to = 22;
   if (h >= from && h < to) return 'Отвечаем в течение часа';
   if (h < from) return `Ответим сегодня с ${from}:00`;
-  return `Ответим завтра с ${SCHEDULE[(day + 1) % 7][0]}:00`;
+  return `Ответим завтра с ${from}:00`;
 }
 
 // Каждая услуга сама описывает свой расчёт (поле calc): база, ползунок, варианты, допы
-let PR, S = { type: 'corp', count: 5, v: 0, on: new Set() };
+let PR, S = { type: 'landing', count: 7, v: 0, on: new Set() };
 const typeOf = () => PR.services.find(s => s.id === S.type);
 const addonsFor = (id = S.type) => {
   const opts = PR.services.find(s => s.id === id).calc.opts || [];
@@ -315,86 +398,167 @@ const addonsFor = (id = S.type) => {
 const addonPrice = (a, id = S.type) => a.priceBy?.[id] ?? a.price;
 const variant = () => typeOf().calc.variants?.[S.v];
 const priceText = (n, c) => n ? rub(n) + (c.suffix || '') : 'бесплатно';
-function pick(id) { S.type = id; S.count = typeOf().calc.incl || 0; S.v = 0; }
+function pick(id) {
+  if (S.type === id && !(id === 'redo' && S.v === 3)) return;
+  S.on.clear();
+  S.type = id; S.count = typeOf().calc.incl || 0; S.v = 0;
+}
 // Та же формула, что в боте (bot.py: parse_calc)
 // useOld – посчитать по цене без скидки (для зачёркнутой цены у комплектов)
-function total(useOld = false) {
-  const c = typeOf().calc;
-  let sum = c.variants ? (useOld && variant().old || variant().price) : c.base + (c.unit ? Math.max(0, S.count - c.incl) / c.step * c.per : 0);
-  for (const a of addonsFor()) if (S.on.has(a.id) && a.price) sum += addonPrice(a);
-  if (S.on.has('urgent')) sum *= 1.3;
-  return Math.floor(sum / 1000 + .5) * 1000;
+function total(useOld = false, rows = null) {
+  const v = variant(), c = v || typeOf().calc;
+  const base = v ? (v.old || v.price) : c.base;
+  let sum = v && !useOld ? v.price : base;
+  rows?.push([v ? v.name : typeOf().short, base]);
+  if (sum < base) rows?.push(['Скидка за комплект', sum - base]);
+  if (c.unit && S.count > c.incl) {
+    const steps = (S.count - c.incl) / c.step;
+    sum += steps * c.per;
+    rows?.push([`${c.unit} сверх лимита · ${S.count - c.incl}`, steps * c.per]);
+  }
+  for (const a of addonsFor()) if (S.on.has(a.id) && a.price) {
+    const price = addonPrice(a);
+    sum += price;
+    rows?.push([a.name, price]);
+  }
+  if (S.on.has('urgent')) {
+    const before = sum;
+    sum += Math.round(sum * .3);
+    if (sum !== before) rows?.push(['Срочность (+30%)', sum - before]);
+  }
+  return sum;
+}
+
+function renderBreakdown(rows, sum, c) {
+  rows.push(['Итого', sum]);
+  $('#breakdown dl').innerHTML = rows.map(([label, value], i) => {
+    const sign = value < 0 ? '−' : i && i < rows.length - 1 && value ? '+' : '';
+    return `<div><dt>${esc(label)}</dt><dd>${sign}${esc(priceText(Math.abs(value), c))}</dd></div>`;
+  }).join('');
 }
 
 // Сумма в калькуляторе быстро доезжает до нового значения за 0,15 с, без вспышек и цвета
 let shown = null;
 function tweenSum(to) {
   const el = $('#sum');
+  cancelAnimationFrame(tweenSum.r);
   if (!to || shown === null || matchMedia('(prefers-reduced-motion: reduce)').matches) { shown = to; el.textContent = to ? rub(to) : 'Бесплатно'; return; }
-  const from = shown; shown = to; cancelAnimationFrame(tweenSum.r);
+  const from = shown; shown = to;
   const t0 = performance.now();
   const step = now => { const u = ease(Math.min(1, (now - t0) / 150));
-    el.textContent = rub(Math.round((from + (to - from) * u) / 1000) * 1000); if (u < 1) tweenSum.r = requestAnimationFrame(step); };
+    el.textContent = rub(from + (to - from) * u); if (u < 1) tweenSum.r = requestAnimationFrame(step); };
   tweenSum.r = requestAnimationFrame(step);
+}
+
+function calcTerm() {
+  const c = typeOf().calc, v = variant(), volume = v || c;
+  if (c.suffix) return c.suffix.trim();
+  if (S.on.size || (volume.unit && S.count > volume.incl) || v?.term === 'по согласованию') return 'Срок уточним';
+  return v?.term || typeOf().term;
+}
+
+function charges(s, catalog = false) {
+  const notes = [];
+  if (['pack','tpl','landing','corp','shop','3d'].includes(s.id))
+    notes.push((s.id === 'pack' ? 'Подключение домена входит. ' : '') + 'Регистрацию и продление домена оплачиваете отдельно.');
+  if (s.id.startsWith('ai-')) notes.push('Использование нейросети оплачивается отдельно по тарифу сервиса.');
+  const pack = s.id === 'pack' && (catalog || ['Клуб','Запись'].includes(variant()?.name));
+  const has = id => catalog ? s.calc.opts?.includes(id) : S.on.has(id);
+  const extra = [];
+  if (pack || s.id === 'shop' || has('pay')) extra.push('комиссия платёжного сервиса');
+  if (pack || has('booking') || has('mail') || ['app','shop','corp','miniapp'].includes(s.id) || (s.id === 'bot' && (catalog || S.v === 1))) extra.push('платные уведомления');
+  if (extra.length) notes.push('Отдельно ' + (extra.length > 1 || extra[0].startsWith('платные') ? 'оплачиваются ' : 'оплачивается ') + extra.join(' и ') + '.');
+  return notes.join(' ');
 }
 
 function renderCalc() {
   const s = typeOf(), c = s.calc;
-  document.querySelectorAll('.chip').forEach(el => el.classList.toggle('on', el.dataset.type === S.type));
-  $('#incl').textContent = s.inc.length ? 'Входит: ' + s.inc.map(i => i[0].toLowerCase() + i.slice(1)).join(', ') : s.who;
-  $('#slider').style.display = c.unit ? '' : 'none';
-  if (c.unit) {
+  if (calcTouched) $('#invalid').hidden = true;
+  $('#send').disabled = $('#share').disabled = !$('#invalid').hidden;
+  $('#types').value = $('#invalid').hidden ? (s.id === 'redo' && S.v === 3 ? 'audit' : s.id) : '';
+  const label = variant()?.name || s.name;
+  const items = [variant()?.hint, ...s.inc].filter(Boolean);
+  if (s.id === 'landing') items.push('Отзывы клиентов считаются одним блоком');
+  if (s.id === 'pack') items.push('Скидка только на этот состав');
+  if (s.id === 'bot' && !S.v) items.push('Дополнения кроме срочности доступны в полноценном боте');
+  if (s.id === 'tpl') items.push('Ваши тексты и фото, порядок блоков задан');
+  $('#incl').innerHTML = '<b>' + esc(label + ' · ' + priceText(variant()?.price ?? c.base, c)) + '</b><br>' + esc(items.join(' · '));
+  const discussion = s.more?.map(([name, price]) => name + ' (' + price + ')').join(', ');
+  $('#charges').textContent = [charges(s), discussion && discussion + '. Обсудим отдельно, в сумму не входит.'].filter(Boolean).join(' ');
+  const volume = variant() || c;
+  $('#slider').style.display = volume.unit ? '' : 'none';
+  if (volume.unit) {
     const r = $('#range');
-    r.min = c.min; r.max = c.max; r.step = c.step; S.count = Math.min(c.max, Math.max(c.min, S.count)); r.value = S.count;
-    $('#sl-name').textContent = c.unit + (S.count > c.incl ? ` · сверх ${c.incl}: +${rub(c.per)} за ${c.each}` : ` · ${c.incl} входит в цену`);
+    r.min = volume.min; r.max = volume.max; r.step = volume.step; S.count = Math.min(volume.max, Math.max(volume.min, S.count)); r.value = S.count;
+    $('#sl-name').textContent = volume.unit + (S.count > volume.incl ? ` · сверх ${volume.incl}: +${rub(volume.per)} за ${volume.each}` : ` · ${volume.incl} входит в цену`);
     $('#sl-val').textContent = S.count;
   }
   $('#vblock').style.display = c.variants ? '' : 'none';
   if (c.variants) $('#variants').innerHTML = c.variants.map((v, i) => `<div class="addon${i === S.v ? ' on' : ''}" data-variant="${i}"><span class="n">${v.name}<small>${v.hint}</small></span>
     <span class="v">${v.old ? `<s class="old">${rub(v.old)}</s>` : ''}${priceText(v.price, c)}</span><span class="radio"></span></div>`).join('');
-  const vis = addonsFor();
+  const vis = addonsFor().filter(a => allowed(a, s.id, S.v, S.on));
   for (const id of [...S.on]) if (!vis.some(a => a.id === id)) S.on.delete(id);
   $('#ablock').style.display = vis.length ? '' : 'none';
-  $('#addons').innerHTML = vis.map(a => `<div class="addon${S.on.has(a.id) ? ' on' : ''}" data-addon="${a.id}"><span class="n">${a.name}<small>${a.hint || ''}</small></span>
+  $('#addons').innerHTML = vis.map(a => `<div class="addon${S.on.has(a.id) ? ' on' : ''}" data-addon="${a.id}"><span class="n">${a.name}<small>${a.id === 'pay' && c.opts.includes('renew') ? a.hint + '. После выбора доступно автосписание за 14 000 ₽' : a.id === 'subs' && s.id === 'bot' ? 'Разный доступ по тарифам. Оплата отдельно' : a.hint || ''}</small></span>
     <span class="v">${a.pct ? '+' + a.pct + '%' : '+' + rub(addonPrice(a))}</span><span class="sw"><i></i></span></div>`).join('');
-  const sum = total();
-  // У комплектов рядом с ценой зачёркнутая цена без скидки
-  const full = variant()?.old ? total(true) : 0;
+  const rows = [], sum = total(false, rows);
+  const offer = $('#booking-offer');
+  const packs = PR.services.find(item => item.id === 'pack').calc.variants;
+  const index = packs.findIndex(item => item.name === 'Запись');
+  const booking = packs[index];
+  offer.hidden = !(S.on.has('booking') && S.on.has('pay') && booking);
+  if (!offer.hidden) {
+    const exact = s.id === 'landing' && S.count <= c.incl && S.on.size === 2 && booking.price < sum;
+    $('#choose-booking').hidden = !exact;
+    $('#booking-offer span').textContent = exact
+      ? `Комплект «Запись» стоит ${rub(booking.price)}. Экономия ${rub(sum - booking.price)}. Скидка только на этот состав.`
+      : `Скидка на «Запись» за ${rub(booking.price)} действует только на лендинг до 7 блоков с записью и оплатой. Ваш выбор рассчитан по отдельным ценам.`;
+    $('#choose-booking').onclick = () => {
+      calcTouched = true;
+      pick('pack');
+      S.v = index;
+      renderCalc();
+      $('#variants .on').scrollIntoView({block: 'center'});
+      haptic();
+    };
+  }
+  renderBreakdown(rows, sum, c);
   tweenSum(sum);
-  // Вторая строка: у комплектов зачёркнутая цена без скидки, дальше срок («примерная цена» сказано в заголовке)
   saveCalc();
-  $('#term').innerHTML = (c.suffix ? c.suffix.trim() : (full > sum ? `<s>${rub(full)}</s> · ` : '') + (variant()?.term || s.term)) + (S.on.has('urgent') ? ' · срочно' : '');
+  $('#term').textContent = calcTerm();
 }
 
-function drawPattern() {
-  const c = $('#pattern'), r = c.getBoundingClientRect(), k = 2;
-  c.width = r.width * k; c.height = r.height * k;
-  const g = c.getContext('2d'), W = c.width, H = c.height, cell = 11 * k;
-  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  g.font = `500 ${cell * .85}px ui-monospace, Menlo, monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let y = cell / 2; y < H; y += cell) for (let x = cell / 2; x < W; x += cell) {
-    const p = Math.max(0, 1 - y / H * 1.5) * Math.min(1, .15 + x / W * 1.2) * (.55 + .45 * Math.sin(x / W * 9 + y / H * 4));
-    if (rnd() > p) continue;
-    g.fillStyle = `rgba(122,113,101,${.15 + rnd() * .3})`; g.fillText('0055SSxX+*.:'[Math.floor(rnd() * 12)], x, y);
-  }
-}
 const ease = t => 1 - Math.pow(1 - t, 3);
 // Плитки проявляются один раз за открытие приложения
 try { if (sessionStorage.getItem('ra-intro')) $('#s-home').classList.remove('intro'); sessionStorage.setItem('ra-intro', '1'); } catch {}
 
 let cur = 'home';
+const workFilms = document.querySelectorAll('#s-works video');
+for (const film of workFilms) {
+  const details = film.closest('details');
+  details.addEventListener('toggle', () => {
+    if (!details.open) return film.pause();
+    for (const other of workFilms) if (other !== film) other.closest('details').open = false;
+    if (!film.src) {
+      film.poster = 'works/' + film.dataset.movie + '.webp';
+      film.src = 'works/' + film.dataset.movie + '.mp4';
+    }
+    film.scrollIntoView({block:'nearest'});
+  });
+}
 function go(id) {
-  // Канал ещё не готов: вместо перехода короткая подсказка. Вернуть переход: return openTg(CHANNEL);
-  if (id === 'channel') { haptic(); return toast('Раздел готовится, скоро здесь будут видео'); }
+  if (cur === 'works' && id !== 'works') workFilms.forEach(film => film.pause());
   if (id === 'lead') { openTg(`https://t.me/${BOT}?start=lead`); return tg?.close(); }
   if (id === 'manager') return openTg('https://t.me/ra_studio_manager');
   // нижние вкладки не накрыты затемнением: уходя с экрана, закрываем карточку услуги
   if ($('#app').classList.contains('sheet-open')) closeSheet();
-  if (id === cur) return;
+  if (id === cur) { if (id === 'project') refreshProjects(); return; }
   if (id === 'calc') renderCalc();
-  if (id === 'project') renderProject();
+
   $('#s-' + cur).classList.remove('on'); $('#s-' + id).classList.add('on');
   cur = id; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === id));
+  if (id === 'project') refreshProjects();
+  else clearTimeout(refreshTimer);
   syncBack(); haptic();
 }
 // «Назад» слева сверху: в Telegram – штатная кнопка в шапке, в браузере – своя. Ведёт на главную или закрывает карточку
@@ -407,7 +571,7 @@ function syncBack() {
 function back() {
   if ($('#app').classList.contains('confirm-open')) return closeConfirm();
   if ($('#app').classList.contains('sheet-open')) return closeSheet();
-  if (cur === 'project' && P.admin && P.mode !== 'list') { P.mode = 'list'; P.edit = null; renderProject(); return syncBack(); }
+  if (cur === 'project' && P.admin && P.mode !== 'list') { P.mode = 'list'; P.edit = null; renderProject(); refreshProjects(); return syncBack(); }
   go('home');
 }
 tg?.BackButton?.onClick(back);
@@ -417,12 +581,15 @@ function openSheet(id) {
   // Срочность есть почти везде, в карточке её не повторяем
   const more = [
     ...(c.unit ? [[`Сверх ${c.incl}, за ${c.each}`, '+' + rub(c.per)]] : []),
-    ...addonsFor(id).filter(a => a.price).map(a => [a.name, '+' + rub(addonPrice(a, id))]),
-    ...(s.more || [])];
+    ...addonsFor(id).filter(a => a.price).map(a => [a.name + (a.id === "renew" ? " (с онлайн-оплатой)" : ""), '+' + rub(addonPrice(a, id))]),
+    ...(c.variants || []).filter(v => v.unit).map(v => [v.name + ", за страницу сверх " + v.incl, "+" + rub(v.per)]),
+    ];
   $('#sheet-body').innerHTML = `<h2 style="margin-top:8px">${s.name}</h2><p class="pline"><b>${s.price}</b> · ${s.term}</p><p class="lead">${s.desc}</p>
     ${s.inc.length ? `<div class="sub">Входит в цену</div><div class="list">${s.inc.map(i => `<div class="ok">${i}</div>`).join('')}</div>` : ''}
-    ${c.variants ? `<div class="sub">Варианты</div>${rows(c.variants.map(v => [v.name, (v.old ? `<s class="old">${rub(v.old)}</s>` : '') + priceText(v.price, c)]))}` : ''}
-    ${more.length ? `<div class="sub">${c.variants ? 'Дополнительно' : 'Цену увеличивает'}</div>${rows(more)}` : ''}`;
+    ${c.variants ? `<div class="sub">Варианты</div>${rows(c.variants.map(v => [`<b>${v.name}</b><br>${v.hint}`, (v.old ? `<s class="old">${rub(v.old)}</s>` : '') + priceText(v.price, c)]))}` : ''}
+    ${more.length ? `<div class="sub">${id === 'bot' ? 'Только для полноценного бота' : 'Дополнительно'}</div>${rows(more)}` : ''}
+    ${s.more ? `<div class="sub">Обсудим отдельно, в расчёт не входит</div>${rows(s.more)}` : ''}
+    <p class="incl">${charges(s, true)}</p>`;
   $('#sheet').dataset.svc = id;
   $('#sheet-body').scrollTop = 0;
   $('#app').classList.add('sheet-open'); syncBack(); haptic();
@@ -433,25 +600,49 @@ const closeSheet = () => { $('#app').classList.remove('sheet-open'); syncBack();
 // так он уходит в бота и так же пересылается другому человеку
 function calcCode() {
   const c = typeOf().calc, codes = addonsFor().filter(a => S.on.has(a.id)).map(a => a.code).join('');
-  return ['calc', S.type, c.unit ? S.count : c.variants ? S.v : 0, codes || 'x'].join('_');
+  // Для вариантов с ползунком пятое поле хранит число страниц.
+  return ['calc', S.type, c.unit ? S.count : c.variants ? S.v : 0, codes || 'x'].join('_') + (variant()?.unit ? '_' + S.count : '');
 }
 // Открыть калькулятор с теми же настройками по ссылке ?startapp=calc_...
+function allowed(a, type, v, on) {
+  if (type === 'bot' && v === 0) return a.id === 'urgent';
+  if (type === 'redo' && v === 3) return false;
+  return a.id !== 'renew' || on.has('pay');
+}
 function applyCalcCode(code) {
-  const [, type, n, codes = ''] = code.split('_');
+  if (typeof code !== 'string') return false;
+  const parts = code.split('_');
+  const [prefix, type, raw, codes] = parts;
+  if ((parts.length !== 4 && parts.length !== 5) || prefix !== 'calc' || !/^\d+$/.test(raw) || !codes) return false;
   const svc = PR.services.find(x => x.id === type);
-  if (!svc) return false;
-  pick(type);
-  const c = svc.calc;
-  if (c.unit) S.count = Math.min(c.max, Math.max(c.min, +n || c.incl));
-  if (c.variants) S.v = Math.min(c.variants.length - 1, Math.max(0, +n || 0));
-  for (const a of addonsFor()) if (a.code && codes.includes(a.code)) S.on.add(a.id);
+  const n = Number(raw);
+  if (!svc || !Number.isSafeInteger(n)) return false;
+  const c = svc.calc, on = new Set();
+  const v = c.variants?.[n];
+  if (parts.length === 5 && (!v?.unit || !/^\d+$/.test(parts[4]))) return false;
+  if (codes !== 'x') {
+    const options = addonsFor(type);
+    for (const key of codes) {
+      const addon = options.find(a => a.code === key);
+      if (!addon || on.has(addon.id)) return false;
+      on.add(addon.id);
+    }
+  }
+  if (c.variants ? !v : !c.unit && n !== 0) return false;
+  if (on.has('hero3d')) on.delete('card3d');
+  if (!on.has('pay')) on.delete('renew');
+  if (addonsFor(type).some(a => on.has(a.id) && !allowed(a, type, n, on))) return false;
+  const volume = v || c;
+  const count = v ? Number(parts[4] ?? v.incl ?? 0) : n;
+  if (volume.unit && (count < volume.min || count > volume.max || (count - volume.min) % volume.step)) return false;
+  S = { type, count, v: v ? n : 0, on };
   return true;
 }
 // Последний расчёт помним в облаке Telegram (на всех устройствах человека), в браузере – в localStorage
 const cloud = () => tg?.CloudStorage && tg.isVersionAtLeast?.('6.9') ? tg.CloudStorage : null;
 let calcReady = false, calcTouched = false;
 function saveCalc() {
-  if (!calcReady) return;
+  if (!calcReady || !$('#invalid').hidden) return;
   clearTimeout(saveCalc.t);
   saveCalc.t = setTimeout(() => { const v = calcCode(); try { cloud() ? cloud().setItem('calc', v) : localStorage.setItem('ra-calc', v); } catch {} }, 500);
 }
@@ -463,7 +654,7 @@ const loadCalc = () => new Promise(res => {
 function shareCalc() {
   const s = typeOf(), c = s.calc, sum = total();
   const link = `https://t.me/${BOT}?startapp=${calcCode()}`;
-  const term = (c.suffix ? c.suffix.trim() : 'срок ' + (variant()?.term || s.term)) + (S.on.has('urgent') ? ', срочно' : '');
+  const term = calcTerm();
   const name = s.name + (variant() ? ' «' + variant().name + '»' : '');
   const text = `Расчёт в R&A Building: ${name}, ${sum ? rub(sum) : 'бесплатно'}, ${term}. По ссылке откроется с теми же настройками`;
   haptic();
@@ -487,9 +678,14 @@ async function call(path, body = {}) {
     try {
       // text/plain – «простой» запрос без предварительной проверки CORS, так быстрее
       const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: payload, signal: ctl.signal });
-      clearTimeout(timer);
+      if (r.status === 429) {
+        const delay = r.headers.get('Retry-After');
+        retryAfter = Date.now() + Math.max(60000, Number(delay) * 1000 || Date.parse(delay) - Date.now() || 0);
+        return { ok: false, error: 'limit' };
+      }
       return await r.json();
-    } catch { clearTimeout(timer); }
+    } catch { /* запасной адрес */ }
+    finally { clearTimeout(timer); }
   }
   return { ok: false, error: 'network' };
 }
@@ -518,7 +714,7 @@ function stagesHtml(stages, edit) {
       : subs.length ? `<div class="subs">${subs.map(u => `<div class="srow${u.done ? ' done' : ''}"><span class="sdot"></span><span>${esc(u.name)}</span></div>`).join('')}</div>` : '';
     return `<div class="stg"><div class="row ${x.done ? 'done' : i === now ? 'now' : 'todo'}">
       <span class="dot"${edit ? ` data-stage="${i}"` : ''}></span><span class="n">${esc(x.name)}${!edit && cnt ? `<small>${cnt}</small>` : ''}</span>
-      ${edit ? `<input type="date" data-sdate="${i}" value="${x.date || ''}">` : `<span class="d">${dateRu(x.date)}</span>`}</div>${subsHtml}</div>`;
+      ${edit ? `<input type="date" data-sdate="${i}" value="${esc(x.date || '')}">` : `<span class="d">${dateRu(x.date)}</span>`}</div>${subsHtml}</div>`;
   }).join('')}</div>`;
 }
 
@@ -531,8 +727,15 @@ function asksHtml(p) {
     <div class="ahint">Присылайте менеджеру в чат и отмечайте здесь</div></div>`;
 }
 // Этапы, где клиент смотрит тестовую версию (те же, что в боте)
+function demoUrl(p) {
+  try {
+    const url = new URL(p?.demo_url);
+    if (['https:', 'http:'].includes(url.protocol) && !url.username && !url.password) return url.href;
+  } catch {}
+  return '';
+}
 const REVIEW_STAGES = [1, 2, 3];
-const reviewStage = p => { const i = p.stages.findIndex(x => !x.done); return p.demo_url && REVIEW_STAGES.includes(i) ? p.stages[i] : null; };
+const reviewStage = p => { const i = p.stages.findIndex(x => !x.done); return demoUrl(p) && REVIEW_STAGES.includes(i) ? p.stages[i] : null; };
 function reviewHtml(p) {
   const st = reviewStage(p);
   if (!st) return '';
@@ -551,19 +754,19 @@ function renderProject() {
   if (P.admin) return renderAdmin(v);
   const p = P.projects[P.cur];
   if (!p) {
-    v.innerHTML = `<h2>Мой проект</h2><p class="lead">Этапы, тестовая версия, оплата и дата показа в одном месте</p>
-      <div class="pin"><input id="pcode" placeholder="Например, RA-1042" autocomplete="off" inputmode="text"><button data-act="open">Открыть</button></div>
+    v.innerHTML = `<h2>Мой проект</h2><p class="lead">Здесь появятся этапы, платежи и дата показа. Когда тестовая версия будет готова, добавим ссылку.</p>
+      <div class="pin"><input id="pcode" placeholder="Код от менеджера" autocomplete="off" inputmode="text"><button data-act="open">Открыть</button></div>
       <div class="perr" id="perr">${esc(P.err)}</div>
       <p class="lead">Номер проекта пришлёт менеджер после старта работы</p>
       ${stagesHtml(['Идея и созвон', 'ТЗ и прототип', 'Разработка', 'Проверка вместе', 'Запуск'].map(name => ({ name, done: false })), false).replace('class="tl"', 'class="tl" style="opacity:.55"')}`;
     cta('Начать с расчёта', 'calc'); return;
   }
-  const switcher = P.projects.length > 1 ? `<div class="chips">${P.projects.map((x, i) => `<div class="chip${i === P.cur ? ' on' : ''}" data-pi="${i}">${x.code}</div>`).join('')}</div>` : '';
-  v.innerHTML = `<h2>Проект ${p.code}</h2><p class="lead">${esc(p.service)}${p.updated ? ` · обновлён ${dateRu(p.updated.slice(0, 10))}` : ''}</p>${switcher}
+  const switcher = P.projects.length > 1 ? `<div class="chips">${P.projects.map((x, i) => `<div class="chip${i === P.cur ? ' on' : ''}" data-pi="${i}">${esc(x.code)}</div>`).join('')}</div>` : '';
+  v.innerHTML = `<h2>Проект ${esc(p.code)}</h2><p class="lead">${esc(p.service)}${p.updated ? ` · обновлён ${dateRu(p.updated.slice(0, 10))}` : ''}</p>${switcher}
     ${p.note ? `<div class="note"><span>Комментарий менеджера</span>${esc(p.note)}</div>` : ''}
     ${asksHtml(p)}
     ${p.next_demo ? `<div class="meta"><span>Следующий показ</span><b>${dateRu(p.next_demo)}</b></div>` : ''}
-    ${p.demo_url ? `<button class="wide-btn sand" data-act="demo">Открыть тестовую версию</button>` : ''}
+    ${demoUrl(p) ? `<button class="wide-btn sand" data-act="demo">Открыть тестовую версию</button>` : ''}
     ${reviewHtml(p)}
     ${stagesHtml(p.stages, false)}
     ${p.total ? `<div class="box pay"><span>Оплачено</span><div class="sum">${rub(p.paid)} <small>из ${rub(p.total)}</small></div><div class="bar"><i style="width:${pct(p.paid, p.total)}%"></i></div>
@@ -590,17 +793,17 @@ function renderAdmin(v) {
   }
   if (P.mode === 'edit' && P.edit) {
     const p = P.edit;
-    v.innerHTML = `<h2>${p.code}</h2><p class="lead">${esc(p.client)} · ${esc(p.service)}</p>
+    v.innerHTML = `<h2>${esc(p.code)}</h2><p class="lead">${esc(p.client)} · ${esc(p.service)}</p>
       <div class="bind">${p.client_id ? `<span>Клиент открыл проект${p.client_username ? `: @${esc(p.client_username)}` : p.client_tg_name ? `: ${esc(p.client_tg_name)}` : ''}</span><button data-act="unbind">Отвязать</button>`
         : '<span>Клиент ещё не открывал проект</span>'}</div>
       <button class="wide-btn sand" data-act="share">Отправить ссылку клиенту</button>
       <div class="sub">Ждём от клиента · он видит это вверху проекта</div>${asksEditHtml(p)}
       <div class="sub">Этапы · нажмите на кружок</div>${stagesHtml(p.stages, true)}
-      <div class="sub">Оплата</div><div class="f2"><div class="f"><label>Сумма, ₽</label><input id="e-total" inputmode="numeric" value="${p.total || ''}"></div>
-        <div class="f"><label>Оплачено, ₽</label><input id="e-paid" inputmode="numeric" value="${p.paid || ''}"></div></div>
+      <div class="sub">Оплата</div><div class="f2"><div class="f"><label>Сумма, ₽</label><input id="e-total" inputmode="numeric" value="${esc(p.total || '')}"></div>
+        <div class="f"><label>Оплачено, ₽</label><input id="e-paid" inputmode="numeric" value="${esc(p.paid || '')}"></div></div>
       <div class="sub">Для клиента</div>
       <div class="f"><label>Ссылка на тестовую версию</label><input id="e-demo" inputmode="url" placeholder="https://" value="${esc(p.demo_url)}"></div>
-      <div class="f"><label>Следующий показ</label><input id="e-next" type="date" value="${p.next_demo || ''}"></div>
+      <div class="f"><label>Следующий показ</label><input id="e-next" type="date" value="${esc(p.next_demo || '')}"></div>
       <div class="f"><label>Комментарий клиенту</label><textarea id="e-note" placeholder="Прототип готов, ждём ваши правки">${esc(p.note)}</textarea></div>
       <div class="sub">Карточка</div>
       <div class="f"><label>Клиент</label><input id="e-client" value="${esc(p.client)}"></div>
@@ -609,16 +812,81 @@ function renderAdmin(v) {
     cta('Сохранить', 'save'); return;
   }
   v.innerHTML = `<h2>Проекты</h2><p class="lead">Номера для клиентов, этапы и оплата</p>
-    ${P.list.length ? P.list.map(x => `<div class="ap" data-code="${x.code}"><div class="top"><b>${esc(x.client)}</b><span class="code">${x.code}</span></div>
-      <div class="st">${esc(x.service)} · ${esc(x.stage)}${x.bound ? '' : ' · клиент не открывал'}${x.asks ? ` · ждём от клиента: ${x.asks}${x.asks_sent ? `, прислал ${x.asks_sent}` : ''}` : ''}</div>
+    ${P.list.length ? P.list.map(x => `<div class="ap" data-code="${esc(x.code)}"><div class="top"><b>${esc(x.client)}</b><span class="code">${esc(x.code)}</span></div>
+      <div class="st">${esc(x.service)} · ${esc(x.stage)}${x.bound ? '' : ' · клиент не открывал'}${x.asks ? ` · ждём от клиента: ${esc(x.asks)}${x.asks_sent ? `, прислал ${esc(x.asks_sent)}` : ''}` : ''}</div>
       ${x.total ? `<div class="bar"><i style="width:${pct(x.paid, x.total)}%"></i></div>` : ''}</div>`).join('')
       : '<div class="empty">Пока нет проектов. Создайте первый, и номер появится здесь</div>'}`;
   cta('Новый проект', 'new');
 }
 
-async function loadAdminList() { const r = await call('list'); if (r.ok) { P.list = r.projects; renderProject(); } }
+let refreshTimer, refreshing = false, initializing = true, retryAfter = 0, lastRead = 0;
+let listSeq = 0, revision = 0, pending = 0;
+async function loadAdminList() {
+  const seq = ++listSeq;
+  const r = await call('list');
+  if (seq === listSeq && r.ok && Array.isArray(r.projects) && JSON.stringify(P.list) !== JSON.stringify(r.projects)) {
+    P.list = r.projects;
+    if (P.mode === 'list') renderProject();
+  }
+}
+async function clientCall(action, body) {
+  revision++;
+  pending++;
+  try { return await call(action, body); }
+  finally { pending--; }
+}
+function applyProject(project) {
+  const index = P.projects.findIndex(p => p.code === project.code);
+  if (index < 0) return;
+  P.projects[index] = project;
+  if (P.cur === index) renderProject();
+}
+function visibleProject() {
+  return cur === 'project' && !document.hidden && tg?.isActive !== false;
+}
+async function refreshProjects() {
+  clearTimeout(refreshTimer);
+  if (!visibleProject() || initializing || refreshing || !inTelegram()) return;
+  const wait = Math.max(lastRead + 5000, retryAfter) - Date.now();
+  if (wait > 0 || pending) {
+    refreshTimer = setTimeout(refreshProjects, Math.max(wait, 1000));
+    return;
+  }
+  refreshing = true;
+  const before = revision;
+  try {
+    if (P.admin) {
+      if (P.mode === 'list') { lastRead = Date.now(); await loadAdminList(); }
+      return;
+    }
+    lastRead = Date.now();
+    const me = await call('me');
+    if (!me.ok || !Array.isArray(me.projects) || before !== revision || !visibleProject()) return;
+    if (me.admin) { await initProjects(null, me); return; }
+    const projects = me.projects;
+    $('#home-proj-l').textContent = projects.length ? 'Ваш проект ' + projects[0].code : 'Уже работаете с нами?';
+    if (JSON.stringify(projects) === JSON.stringify(P.projects)) return;
+    const selected = P.projects[P.cur]?.code;
+    const entering = !selected && (P.projects.length || $('#pcode')?.value || document.activeElement === $('#pcode'));
+    P.projects = projects;
+    P.cur = entering ? projects.length : Math.max(0, projects.findIndex(p => p.code === selected));
+    if (!entering) {
+      const scroll = $('#proj-scroll');
+      const top = scroll.scrollTop;
+      renderProject();
+      scroll.scrollTop = top;
+    }
+  } finally {
+    refreshing = false;
+    if (visibleProject()) refreshTimer = setTimeout(refreshProjects, 30000);
+  }
+}
+document.addEventListener('visibilitychange', refreshProjects);
+window.addEventListener('pageshow', refreshProjects);
+tg?.onEvent?.('activated', refreshProjects);
+tg?.onEvent?.('deactivated', () => clearTimeout(refreshTimer));
 async function openAdmin(code) {
-  const r = await call('open', { code });
+  const r = await clientCall('open', { code });
   if (!r.ok) return toast('Не удалось открыть проект');
   P.edit = r.project; P.mode = 'edit'; renderProject(); $('#proj-scroll').scrollTop = 0; syncBack();
 }
@@ -635,15 +903,18 @@ function collectEdit() {
 async function askSent(id, btn) {
   const p = P.projects[P.cur];
   btn.disabled = true;
-  const r = await call('ask_sent', { code: p.code, id });
+  const r = await clientCall('ask_sent', { code: p.code, id });
   if (!r.ok) { btn.disabled = false; return toast('Не получилось, попробуйте ещё раз'); }
-  P.projects[P.cur] = r.project; renderProject();
+  applyProject(r.project);
   tg?.HapticFeedback?.notificationOccurred?.('success'); toast('Отметили, менеджер проверит');
 }
+let editRevision = 0;
+$('#proj').addEventListener('input', () => { editRevision++; });
+$('#proj').addEventListener('click', () => { editRevision++; });
 async function projectAct(act) {
   if (act === 'calc') return go('calc');
   if (act === 'manager') return openTg('https://t.me/ra_studio_manager');
-  if (act === 'demo') { const u = P.projects[P.cur]?.demo_url; return u && (tg?.openLink ? tg.openLink(u) : window.open(u, '_blank')); }
+  if (act === 'demo') { const u = demoUrl(P.projects[P.cur]); return u && (tg?.openLink ? tg.openLink(u) : window.open(u, '_blank', 'noopener,noreferrer')); }
   if (act === 'other') { P.cur = P.projects.length; renderProject(); return; }
   if (act === 'accept' || act === 'changes') {
     const p = P.projects[P.cur], st = reviewStage(p);
@@ -653,20 +924,22 @@ async function projectAct(act) {
       const sure = await new Promise(res => tg?.isVersionAtLeast?.('6.2') ? tg.showConfirm(q, res) : res(confirm(q)));
       if (!sure) return;
     }
-    const r = await call(act, { code: p.code });
+    const r = await clientCall(act, { code: p.code });
     if (!r.ok) return toast('Не получилось, попробуйте ещё раз');
-    P.projects[P.cur] = r.project; renderProject();
+    applyProject(r.project);
     tg?.HapticFeedback?.notificationOccurred?.('success');
     if (act === 'accept') return toast('Спасибо, менеджер получил сообщение');
     return openTg(`https://t.me/ra_studio_manager?text=${encodeURIComponent(`${p.code}, правки по этапу «${st.name}»: `)}`);
   }
   if (act === 'open') {
-    const code = $('#pcode').value.trim();
+    const input = $('#pcode');
+    if (pending || !input) return;
+    const code = input.value.trim();
     if (!code) return;
     $('#perr').textContent = '';
-    const r = await call('open', { code });
+    const r = await clientCall('open', { code });
     if (r.ok) { P.projects = [...P.projects.filter(x => x.code !== r.project.code), r.project]; P.cur = P.projects.length - 1; P.err = ''; haptic(); }
-    else P.err = { notfound: 'Такого номера нет. Проверьте у менеджера', taken: 'Этот проект открыт с другого аккаунта. Напишите менеджеру', network: 'Нет связи, попробуйте ещё раз' }[r.error] || 'Не получилось, попробуйте ещё раз';
+    else return $('#perr').textContent = { notfound: 'Такого номера нет. Проверьте у менеджера', taken: 'Этот проект открыт с другого аккаунта. Напишите менеджеру', network: 'Нет связи, попробуйте ещё раз' }[r.error] || 'Не получилось, попробуйте ещё раз';
     return renderProject();
   }
   if (act === 'new') { P.mode = 'new'; renderProject(); syncBack(); return; }
@@ -679,11 +952,15 @@ async function projectAct(act) {
   }
   if (act === 'save') {
     const b = $('#proj-cta'); b.disabled = true;
+    const editing = P.edit, savedRevision = editRevision;
     const patch = collectEdit(); patch.total = String(patch.total).replace(/\D/g, ''); patch.paid = String(patch.paid).replace(/\D/g, '');
     const r = await call('update', { code: P.edit.code, patch });
     b.disabled = false;
     if (!r.ok) return toast('Не сохранилось, попробуйте ещё раз');
-    P.edit = r.project; renderProject(); haptic();
+    if (P.edit === editing && savedRevision === editRevision) {
+      P.edit = r.project; renderProject();
+    }
+    haptic();
     toast(r.notified ? 'Сохранено, клиент получил уведомление' : 'Сохранено'); loadAdminList(); return;
   }
   if (act === 'share') {
@@ -692,8 +969,15 @@ async function projectAct(act) {
     return openTg(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
   }
   if (act === 'unbind') {
-    const r = await call('update', { code: P.edit.code, patch: { unbind: true }, notify: false });
-    if (r.ok) { P.edit = r.project; renderProject(); toast('Проект отвязан, его можно открыть заново'); loadAdminList(); }
+    const editing = P.edit;
+    const r = await call('update', { code: editing.code, patch: { unbind: true }, notify: false });
+    if (r.ok) {
+      if (P.edit === editing) {
+        Object.assign(editing, { client_id: null, client_username: null, client_tg_name: null });
+        $('#proj .bind').textContent = 'Клиент ещё не открывал проект';
+      }
+      toast('Проект отвязан, его можно открыть заново'); loadAdminList();
+    }
     return;
   }
   if (act === 'delete') return openConfirm();
@@ -706,7 +990,7 @@ function openConfirm() {
   const who = p.client_username ? `@${esc(p.client_username)}` : p.client_tg_name ? esc(p.client_tg_name) : '';
   const facts = [p.client_id ? `Клиент${who ? ' ' + who : ''} уже открыл проект и потеряет к нему доступ` : '',
                  p.paid ? `Отмечено оплаты: ${rub(p.paid)}` : ''].filter(Boolean);
-  $('#confirm-body').innerHTML = `<h3>Удалить ${p.code}?</h3>
+  $('#confirm-body').innerHTML = `<h3>Удалить ${esc(p.code)}?</h3>
     <p>${esc(p.client)} · ${esc(p.service)}. Проект пропадёт у вас и у клиента вместе с этапами, оплатой и ссылками</p>
     ${facts.map(f => `<p class="warn">${f}</p>`).join('')}
     <label for="confirm-code">Чтобы подтвердить, введите номер ${n}</label>
@@ -731,10 +1015,11 @@ async function confirmDelete() {
 }
 document.addEventListener('input', e => { if (e.target.id === 'confirm-code') $('#confirm-go').disabled = num(e.target.value) !== num(P.edit?.code || ''); });
 
-async function initProjects(code) {
+async function initProjects(code, initial) {
   if (!inTelegram()) { P.ready = true; return renderProject(); }
-  const me = await call('me');
-  P.ready = true;
+  initializing = true;
+  if (visibleProject()) lastRead = Date.now();
+  const me = initial || await call('me');
   if (me.ok) {
     P.admin = me.admin; P.projects = me.projects || []; P.templates = me.templates || []; P.askSuggest = me.ask_suggest || [];
     if (!P.admin && P.projects.length) $('#home-proj-l').textContent = 'Ваш проект ' + P.projects[0].code;
@@ -745,11 +1030,14 @@ async function initProjects(code) {
       await loadAdminList();
     }
   }
-  if (code) {
+  if (code && me.ok) {
     if (P.admin) await openAdmin(code);
-    else { const r = await call('open', { code }); if (r.ok) { P.projects = [...P.projects.filter(x => x.code !== r.project.code), r.project]; P.cur = P.projects.length - 1; } else P.err = r.error === 'taken' ? 'Этот проект открыт с другого аккаунта. Напишите менеджеру' : ''; }
+    else { const r = await clientCall('open', { code }); if (r.ok) { P.projects = [...P.projects.filter(x => x.code !== r.project.code), r.project]; P.cur = P.projects.length - 1; } else P.err = r.error === 'taken' ? 'Этот проект открыт с другого аккаунта. Напишите менеджеру' : ''; }
   }
+  P.ready = true;
+  initializing = false;
   renderProject();
+  if (visibleProject() && !refreshing) refreshTimer = setTimeout(refreshProjects, 30000);
 }
 
 document.addEventListener('click', e => {
@@ -800,15 +1088,27 @@ document.addEventListener('click', e => {
   }
   const el = e.target.closest('[data-go],[data-tab],[data-svc],[data-type],[data-variant],[data-addon],#send,#share,#sheet-cta,#backdrop');
   if (!el) return;
+  if (el.dataset.go === 'channel') {
+    e.preventDefault();
+    return openTg(el.querySelector('a').href);
+  }
   if (el.dataset.go) go(el.dataset.go);
   else if (el.dataset.tab) go(el.dataset.tab);
   else if (el.dataset.svc) openSheet(el.dataset.svc);
   else if (el.dataset.type) { calcTouched = true; pick(el.dataset.type); renderCalc(); haptic(); }
-  else if (el.dataset.variant) { calcTouched = true; S.v = +el.dataset.variant; renderCalc(); haptic(); }
-  else if (el.dataset.addon) { calcTouched = true; const id = el.dataset.addon; S.on.has(id) ? S.on.delete(id) : S.on.add(id); renderCalc(); haptic(); }
+  else if (el.dataset.variant) { calcTouched = true; if (S.v !== +el.dataset.variant) { S.v = +el.dataset.variant; S.count = variant().incl || 0; } renderCalc(); haptic(); }
+  else if (el.dataset.addon) {
+    calcTouched = true;
+    const id = el.dataset.addon;
+    if (id === 'pay' && S.on.has('pay')) S.on.delete('renew');
+    if (id === 'hero3d') S.on.delete('card3d');
+    if (id === 'card3d') S.on.delete('hero3d');
+    S.on.has(id) ? S.on.delete(id) : S.on.add(id);
+    renderCalc(); haptic();
+  }
   else if (el.id === 'send') sendToBot();
   else if (el.id === 'share') shareCalc();
-  else if (el.id === 'sheet-cta') { pick($('#sheet').dataset.svc); closeSheet(); $('#s-calc .scroll').scrollTop = 0; cur === 'calc' ? renderCalc() : go('calc'); }
+  else if (el.id === 'sheet-cta') { calcTouched = true; pick($('#sheet').dataset.svc); closeSheet(); $('#s-calc .scroll').scrollTop = 0; cur === 'calc' ? renderCalc() : go('calc'); }
   else if (el.id === 'backdrop') closeSheet();
 });
 $('#back').addEventListener('click', back);
@@ -820,24 +1120,65 @@ document.addEventListener('keydown', e => {
 $('#range').addEventListener('input', e => { calcTouched = true; S.count = +e.target.value; renderCalc(); });
 
 // Метка версии в адресе: иначе Telegram отдаёт старый файл цен из своего кэша
-fetch('prices.json?v=' + APP_VERSION).then(r => r.json()).then(p => {
+fetch('prices.json?v=' + APP_VERSION).then(r => {
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}).then(p => {
   PR = p;
   const card = s => `<div class="svc" data-svc="${s.id}"><div class="top"><b>${s.name}</b><span class="p">${s.price}</span></div>
     <div class="who">${s.who}</div><div class="term">${s.term}</div></div>`;
   const byId = Object.fromEntries(PR.services.map(s => [s.id, s]));
+  const landingBase = byId.landing?.calc?.base;
+  if (Number.isFinite(landingBase) && landingBase > 0) {
+    $('.hero .price').textContent = 'Лендинг от ' + rub(landingBase);
+  }
   $('#svc-list').innerHTML = PR.groups.map(g => `<div class="group">${g.name}</div>${g.ids.map(id => card(byId[id])).join('')}`).join('');
-  $('#types').innerHTML = `<div class="chips">${PR.groups.flatMap(g => g.ids).map(id => `<div class="chip" data-type="${id}">${byId[id].short}</div>`).join('')}</div>`;
-  const start = tg?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get('open');
+  const goals = {
+    landing: 'Собрать заявки на услугу', tpl: 'Запустить сайт на шаблоне', corp: 'Представить компанию',
+    shop: 'Продавать товары', '3d': 'Показать товар в 3D', pack: 'Выбрать комплект со скидкой',
+    bot: 'Принимать заявки в Telegram', 'ai-helper': 'Отвечать на частые вопросы',
+    'ai-consultant': 'Консультировать и продавать', app: 'Управлять заказами',
+    miniapp: 'Открыть сервис в Telegram', redo: 'Проверить или обновить сайт',
+    brand: 'Создать логотип и стиль', support: 'Обслуживать сайт'
+  };
+  $('#types').innerHTML = '<option value="" disabled>Выберите задачу</option>' +
+    Object.entries(goals).map(([id, goal]) => `<option value="${id}">${goal}</option>`).join('') +
+    '<option value="audit">Бесплатный аудит сайта</option>';
+  $('#types').onchange = e => {
+    calcTouched = true;
+    const audit = e.target.value === 'audit';
+    pick(audit ? 'redo' : e.target.value);
+    if (audit) { S.v = 3; S.count = 0; }
+    renderCalc(); haptic();
+  };
+  const params = new URLSearchParams(location.search);
+  const start = tg?.initDataUnsafe?.start_param || params.get('startapp') || params.get('open');
   const pcode = (start || '').startsWith('p_') ? start.slice(2) : new URLSearchParams(location.search).get('p');
-  if ((start || '').startsWith('calc_') && applyCalcCode(start)) { go('calc'); calcReady = true; }
-  else loadCalc().then(v => { if (v && !calcTouched && v.startsWith('calc_') && applyCalcCode(v)) renderCalc(); calcReady = true; });
+  function restore(code, source) {
+    if (!applyCalcCode(code)) {
+      $('#invalid').textContent = source + ' недействителен. Попросите новую ссылку или выберите задачу для нового расчёта.';
+      $('#invalid').hidden = false;
+    }
+    renderCalc();
+  }
+  if ((start || '').startsWith('calc_')) {
+    restore(start, 'Расчёт по ссылке');
+    go('calc'); calcReady = true;
+  }
+  else loadCalc().then(v => {
+    if (!calcTouched && v) restore(v, 'Сохранённый расчёт');
+    calcReady = true;
+    if (calcTouched) saveCalc();
+  });
   if (start === 'calc' || start === 'services' || start === 'project') go(start);
   if (pcode) go('project');
   renderCalc();
+  renderProject();
   initProjects(pcode);
+}, () => {
+  // В шапке остаётся резервная цена из разметки.
+  console.warn('Не удалось загрузить прайс');
 });
-// ждём шрифты, но не дольше 0,8 с, чтобы шапка не стояла пустой на медленной сети
-Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))]).then(drawPattern);
 const tickReply = () => { $('#reply').textContent = replyText(); };
 tickReply(); setInterval(tickReply, 60e3);
 </script>
