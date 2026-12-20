@@ -359,7 +359,7 @@
 const BOT = 'ra_building_bot';
 // Telegram держит старую копию приложения до 10 минут и дольше. При открытии сверяем версию
 // с version.json и, если вышла новая, перезагружаемся на свежую (данные Telegram в адресе сохраняются)
-const APP_VERSION = '2026-12-21.1';
+const APP_VERSION = '2026-12-21.2';
 fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
   if (v && v !== APP_VERSION && !sessionStorage.getItem('reloaded-' + v)) {
     sessionStorage.setItem('reloaded-' + v, '1');
