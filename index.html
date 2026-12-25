@@ -107,19 +107,29 @@
   #breakdown dl > div:last-child { padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; }
   .share { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 24px; padding: 12px 0; border: 0; background: none; color: var(--muted); font: 500 14px "Inter Tight"; cursor: pointer; }
   .share svg { width: 18px; height: 18px; color: var(--accent); }
-  #booking-offer { background: var(--sand); padding: 12px; border-radius: 12px; }
-  #choose-booking[hidden] { display: none; }
-  #choose-booking { margin-top: 8px; background: var(--dark); color: white; border-radius: 8px; }
+  #discounts { background: var(--sand); padding: 12px; border-radius: 9px; }
+  .pdf-link { display: inline-block; color: var(--accent); padding: 12px 0; }
+  #s-calc input[type=number] { width: 68px; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 16px; text-align: center; }
+  #time-extra, #login-count { margin-top: 10px; text-align: right; }
+  #breakdown dt, .list .k, .svc b { min-width: 0; overflow-wrap: anywhere; }
+  #sheet .old { display: block; margin: 0; }
+  #sheet .list .v { white-space: normal; text-align: right; max-width: 42%; flex: none; }
+  #send:disabled, #share:disabled { opacity: .5; cursor: default; }
   #variants .old { display: block; margin: 0; text-align: right; }
   #types { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: inherit; font: inherit; }
   #incl, #charges { line-height: 1.5; }
+  #incl { margin-top: 4px; }
+  #incl summary { padding: 9px 0; color: var(--accent); font-weight: 500; cursor: pointer; }
+  #s-calc .sub { margin-top: 12px; }
+  #incl + #vblock .sub { margin-top: 2px; }
+  #variants .addon { padding: 9px 12px; gap: 8px; }
+  #variants .n { min-width: 0; overflow-wrap: anywhere; }
+  #variants .v { text-align: right; }
   #invalid { padding: 12px; background: var(--sand); }
-  #invalid:not([hidden]) ~ #incl, #invalid:not([hidden]) ~ #incl ~ *, #s-calc:has(#invalid:not([hidden])) .calcbar { display: none !important; }
+  #invalid:not([hidden]) ~ #types ~ *, #s-calc:has(#invalid:not([hidden])) .calcbar { display: none !important; }
   @media (max-width: 370px) {
     #addons .addon { padding: 12px 9px; gap: 6px; }
     .addon .n { min-width: 0; overflow-wrap: anywhere; }
-    .calcbar button { padding: 0 8px; font-size: 13px; }
-    .calcbar .sum { font-size: 22px; }
   }
   .incl { margin-top: 12px; color: var(--muted); font-size: 13px; }
   .radio { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; position: relative; transition: border-color .2s; }
@@ -130,24 +140,30 @@
   .addons { margin-top: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
   .addon { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); cursor: pointer; }
   .addon:first-child { border-top: 0; } .addon .n { flex: 1; font-size: 14px; } .addon .n small { display: block; color: var(--faint); font-size: 12px; line-height: 1.35; margin-top: 2px; } .addon .v { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  @media (width < 400px) {
-    #variants .addon { display: grid; grid-template-columns: minmax(0, 1fr) 22px; row-gap: 6px; }
-    #variants .v { grid-column: 1; }
-    #variants .radio { grid-column: 2; grid-row: 1 / 3; }
+  @media (max-width: 370px) {
+    #variants .addon { padding: 8px 9px; gap: 6px; }
+    #variants .v { font-size: 12px; }
   }
   .sw { width: 42px; height: 26px; border-radius: 13px; background: var(--soft); position: relative; flex: none; transition: background .2s; }
   .sw i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
   .addon.on .sw { background: var(--accent); } .addon.on .sw i { transform: translateX(16px); }
   .calcbar { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 68px; border-radius: 20px; background: var(--dark); color: #fffaf5;
              display: flex; align-items: center; padding: 0 8px 0 20px; z-index: 5; box-shadow: 0 8px 24px rgba(31,29,26,.18); }
-  .calcbar .sum { font: 600 27px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
-  .calcbar .t s { color: #ebd9d6; }
+  .calcbar .sum { font: 600 27px/1.2 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  #previous { display: block; font-size: 13px; line-height: 1.15; color: #ebd9d6; }
+  #previous[hidden] { display: none; }
+  #previous:not([hidden]) ~ #term { margin-top: 1px; line-height: 1.15; }
   /* цена и срок сжимаются, кнопка всегда в одну строку */
   .calcbar > div:first-child { min-width: 0; } .calcbar .sum, .calcbar .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .calcbar button { flex: none; white-space: nowrap; margin-left: 12px; }
   .old { margin-right: 6px; color: var(--faint); font-weight: 400; } .calcbar .t { font-size: 12px; color: #ebd9d6; margin-top: 4px; }
   .calcbar button { margin-left: auto; height: 52px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--sand); color: var(--dark); font: 500 14px "Inter Tight"; cursor: pointer; }
 
+  @media (max-width: 370px) {
+    .calcbar { padding-left: 14px; }
+    .calcbar button { padding: 0 10px; font-size: 13px; }
+    .calcbar .sum { font-size: 23px; }
+  }
   .proj { margin-top: 12px; padding: 16px; border-radius: 9px; background: var(--dark); color: #fffaf5; }
   .proj .eyebrow { color: #ebd9d6; } .proj h3 { font: 600 23px/1.1 var(--serif); margin-top: 6px; } .proj p { color: #ebd9d6; font-size: 13px; margin-top: 6px; }
   .stages { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 4px 16px; opacity: .55; }
@@ -275,13 +291,13 @@
           <h1>Дизайн и<br><em>разработка</em></h1>
           <img src="art/knot-light.webp" width="480" height="403" alt="">
         </div>
-        <p class="lead">Сайты, приложения, Telegram‑боты и логотипы для бизнеса.</p>
-        <p class="price">Лендинг от 24&nbsp;000&nbsp;₽</p>
+        <p class="lead">Сайты, Telegram-боты и онлайн-системы для бизнеса.</p>
+        <p class="price">Лендинг от 30&nbsp;000&nbsp;₽</p>
       </div>
       <div class="tiles">
-        <div class="tile wide" data-go="calc"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12C22 7.28595 22 4.92893 20.5355 3.46447C19.0711 2 16.714 2 12 2C7.28595 2 4.92893 2 3.46447 3.46447C2 4.92893 2 7.28595 2 12C2 16.714 2 19.0711 3.46447 20.5355Z" opacity=".5"/><path fill="currentColor" fill-rule="evenodd" d="M8 5.75C8.41421 5.75 8.75 6.08579 8.75 6.5L8.75 7.75002H10C10.4142 7.75002 10.75 8.0858 10.75 8.50002C10.75 8.91423 10.4142 9.25002 10 9.25002H8.75V10.5C8.75 10.9142 8.41421 11.25 8 11.25C7.58579 11.25 7.25 10.9142 7.25 10.5L7.25 9.25002L6 9.25002C5.58579 9.25002 5.25 8.91423 5.25 8.50002C5.25 8.0858 5.58579 7.75002 6 7.75002H7.25L7.25 6.5C7.25 6.08579 7.58579 5.75 8 5.75ZM13.25 8.5C13.25 8.08579 13.5858 7.75 14 7.75H18C18.4142 7.75 18.75 8.08579 18.75 8.5C18.75 8.91421 18.4142 9.25 18 9.25H14C13.5858 9.25 13.25 8.91421 13.25 8.5ZM13.25 14.5C13.25 14.0858 13.5858 13.75 14 13.75H18C18.4142 13.75 18.75 14.0858 18.75 14.5C18.75 14.9142 18.4142 15.25 18 15.25H14C13.5858 15.25 13.25 14.9142 13.25 14.5ZM5.96967 13.9697C6.26256 13.6768 6.73744 13.6768 7.03033 13.9697L8.00001 14.9394L8.96967 13.9697C9.26256 13.6768 9.73744 13.6768 10.0303 13.9697C10.3232 14.2626 10.3232 14.7375 10.0303 15.0304L9.06067 16L10.0303 16.9697C10.3232 17.2626 10.3232 17.7374 10.0303 18.0303C9.73742 18.3232 9.26255 18.3232 8.96966 18.0303L8.00001 17.0607L7.03034 18.0304C6.73745 18.3232 6.26258 18.3232 5.96968 18.0304C5.67679 17.7375 5.67679 17.2626 5.96968 16.9697L6.93935 16L5.96967 15.0304C5.67678 14.7375 5.67678 14.2626 5.96967 13.9697ZM13.25 17.5C13.25 17.0858 13.5858 16.75 14 16.75H18C18.4142 16.75 18.75 17.0858 18.75 17.5C18.75 17.9142 18.4142 18.25 18 18.25H14C13.5858 18.25 13.25 17.9142 13.25 17.5Z" clip-rule="evenodd"/></svg></span><div><b>Рассчитать стоимость</b><br><span>цена и срок за минуту</span></div><span class="arrow">›</span></div>
+        <div class="tile wide" data-go="calc"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12C22 7.28595 22 4.92893 20.5355 3.46447C19.0711 2 16.714 2 12 2C7.28595 2 4.92893 2 3.46447 3.46447C2 4.92893 2 7.28595 2 12C2 16.714 2 19.0711 3.46447 20.5355Z" opacity=".5"/><path fill="currentColor" fill-rule="evenodd" d="M8 5.75C8.41421 5.75 8.75 6.08579 8.75 6.5L8.75 7.75002H10C10.4142 7.75002 10.75 8.0858 10.75 8.50002C10.75 8.91423 10.4142 9.25002 10 9.25002H8.75V10.5C8.75 10.9142 8.41421 11.25 8 11.25C7.58579 11.25 7.25 10.9142 7.25 10.5L7.25 9.25002L6 9.25002C5.58579 9.25002 5.25 8.91423 5.25 8.50002C5.25 8.0858 5.58579 7.75002 6 7.75002H7.25L7.25 6.5C7.25 6.08579 7.58579 5.75 8 5.75ZM13.25 8.5C13.25 8.08579 13.5858 7.75 14 7.75H18C18.4142 7.75 18.75 8.08579 18.75 8.5C18.75 8.91421 18.4142 9.25 18 9.25H14C13.5858 9.25 13.25 8.91421 13.25 8.5ZM13.25 14.5C13.25 14.0858 13.5858 13.75 14 13.75H18C18.4142 13.75 18.75 14.0858 18.75 14.5C18.75 14.9142 18.4142 15.25 18 15.25H14C13.5858 15.25 13.25 14.9142 13.25 14.5ZM5.96967 13.9697C6.26256 13.6768 6.73744 13.6768 7.03033 13.9697L8.00001 14.9394L8.96967 13.9697C9.26256 13.6768 9.73744 13.6768 10.0303 13.9697C10.3232 14.2626 10.3232 14.7375 10.0303 15.0304L9.06067 16L10.0303 16.9697C10.3232 17.2626 10.3232 17.7374 10.0303 18.0303C9.73742 18.3232 9.26255 18.3232 8.96966 18.0303L8.00001 17.0607L7.03034 18.0304C6.73745 18.3232 6.26258 18.3232 5.96968 18.0304C5.67679 17.7375 5.67679 17.2626 5.96968 16.9697L6.93935 16L5.96967 15.0304C5.67678 14.7375 5.67678 14.2626 5.96967 13.9697ZM13.25 17.5C13.25 17.0858 13.5858 16.75 14 16.75H18C18.4142 16.75 18.75 17.0858 18.75 17.5C18.75 17.9142 18.4142 18.25 18 18.25H14C13.5858 18.25 13.25 17.9142 13.25 17.5Z" clip-rule="evenodd"/></svg></span><div><b>Рассчитать стоимость</b><br><span>по составу работ</span></div><span class="arrow">›</span></div>
         <div class="tile" data-go="services"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="currentColor" opacity=".5"><path d="M17.5 13C19.6213 13 20.6818 13.0002 21.3408 13.6592C21.9998 14.3182 22 15.3787 22 17.5C22 19.6213 21.9998 20.6818 21.3408 21.3408C20.6818 21.9998 19.6213 22 17.5 22C15.3787 22 14.3182 21.9998 13.6592 21.3408C13.0002 20.6818 13 19.6213 13 17.5C13 15.3787 13.0002 14.3182 13.6592 13.6592C14.3182 13.0002 15.3787 13 17.5 13Z"/><path d="M6.5 2C8.62132 2 9.68181 2.00017 10.3408 2.65918C10.9998 3.31819 11 4.37868 11 6.5C11 8.62132 10.9998 9.68181 10.3408 10.3408C9.68181 10.9998 8.62132 11 6.5 11C4.37868 11 3.31819 10.9998 2.65918 10.3408C2.00017 9.68181 2 8.62132 2 6.5C2 4.37868 2.00017 3.31819 2.65918 2.65918C3.31819 2.00017 4.37868 2 6.5 2Z"/></g><path fill="currentColor" d="M6.5 13C8.62132 13 9.68181 13.0002 10.3408 13.6592C10.9998 14.3182 11 15.3787 11 17.5C11 19.6213 10.9998 20.6818 10.3408 21.3408C9.68181 21.9998 8.62132 22 6.5 22C4.37868 22 3.31819 21.9998 2.65918 21.3408C2.00017 20.6818 2 19.6213 2 17.5C2 15.3787 2.00017 14.3182 2.65918 13.6592C3.31819 13.0002 4.37868 13 6.5 13Z"/><path fill="currentColor" d="M17.5 2C19.6213 2 20.6818 2.00017 21.3408 2.65918C21.9998 3.31819 22 4.37868 22 6.5C22 8.62132 21.9998 9.68181 21.3408 10.3408C20.6818 10.9998 19.6213 11 17.5 11C15.3787 11 14.3182 10.9998 13.6592 10.3408C13.0002 9.68181 13 8.62132 13 6.5C13 4.37868 13.0002 3.31819 13.6592 2.65918C14.3182 2.00017 15.3787 2 17.5 2Z"/></svg></span><div><b>Услуги</b><br><span>что входит</span></div></div>
-        <div class="tile" data-go="lead"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.796 18.204L21.512 2.488c-.988-.989-2.86-.364-6.606.884l-9.331 3.11c-2.082.694-3.123 1.041-3.439 1.804q-.112.271-.133.564c-.059.824.717 1.6 2.269 3.151l.283.283c.254.254.382.382.478.523c.19.28.297.607.31.945c.008.171-.019.35-.072.705c-.196 1.304-.294 1.956-.179 2.458c.114.495.362.938.704 1.289" clip-rule="evenodd"/><path fill="currentColor" d="m17.498 18.486l3.13-9.392c1.25-3.745 1.873-5.617.885-6.606L5.797 18.204c.348.356.794.617 1.296.74c.5.122 1.153.033 2.46-.144l.071-.01c.369-.05.553-.075.73-.064c.32.02.63.124.898.303c.147.099.278.23.541.493l.251.251c1.51 1.51 2.266 2.265 3.067 2.226c.22-.01.438-.062.64-.151c.734-.323 1.072-1.336 1.747-3.362" opacity=".5"/></svg></span><div><b>Заявка</b><br><span>в чате бота</span></div></div>
+        <div class="tile" data-go="lead"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.796 18.204L21.512 2.488c-.988-.989-2.86-.364-6.606.884l-9.331 3.11c-2.082.694-3.123 1.041-3.439 1.804q-.112.271-.133.564c-.059.824.717 1.6 2.269 3.151l.283.283c.254.254.382.382.478.523c.19.28.297.607.31.945c.008.171-.019.35-.072.705c-.196 1.304-.294 1.956-.179 2.458c.114.495.362.938.704 1.289" clip-rule="evenodd"/><path fill="currentColor" d="m17.498 18.486l3.13-9.392c1.25-3.745 1.873-5.617.885-6.606L5.797 18.204c.348.356.794.617 1.296.74c.5.122 1.153.033 2.46-.144l.071-.01c.369-.05.553-.075.73-.064c.32.02.63.124.898.303c.147.099.278.23.541.493l.251.251c1.51 1.51 2.266 2.265 3.067 2.226c.22-.01.438-.062.64-.151c.734-.323 1.072-1.336 1.747-3.362" opacity=".5"/></svg></span><div><b>Заявки</b><br><span>приём на паузе</span></div></div>
         <div class="tile" data-go="works"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="16" rx="4" fill="currentColor" opacity=".35"/><path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M3 12q9 4 18 0M12 13v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Работы</b><br><span>2 проекта</span></div></div>
       </div>
       <div class="rowlink tap" data-go="project"><span id="home-proj-l">Уже работаете с нами?</span><a><b id="home-proj-r">Мой проект</b><span class="arrow">›</span></a></div>
@@ -309,35 +325,41 @@
           <details><summary>Смотреть сайт в работе · 0:54</summary><video data-movie="cabinet" controls playsinline preload="none" aria-label="Как устроен сайт психолога"></video></details>
         </article>
       </div>
-      <button type="button" class="cta" data-go="lead">Обсудить проект</button>
+      <button type="button" class="cta" data-go="calc">Рассчитать стоимость</button>
     </section>
 
     <section class="screen" id="s-services"><div class="scroll">
       <h2>Услуги</h2><p class="lead">Нажмите, чтобы увидеть, что входит и что меняет цену</p>
+      <a class="pdf-link" href="RA Building прайс-лист.pdf?v=bb487f39" target="_blank" rel="noopener">Открыть прайс в PDF · 11 страниц</a>
       <div id="svc-list"></div>
     </div></section>
 
     <section class="screen" id="s-calc"><div class="scroll">
-      <h2>Расчёт стоимости</h2><p class="lead">Примерная цена по нашему прайсу. Точную назовём после созвона.</p>
-      <p class="calcnote">Заявку завершите в боте. Деньги не спишутся.</p>
+      <h2>Расчёт стоимости</h2>
+      <p class="calcnote">Без списаний. Приём заявок на паузе.</p>
       <p class="incl" role="alert" id="invalid" hidden></p>
       <div class="sub"><label for="types">Что хотите сделать?</label></div>
       <select id="types"></select>
-      <div class="incl" id="incl"></div>
+      <p class="incl" id="existing-account" hidden></p>
+      <details class="incl" id="incl"><summary>Что входит</summary><div id="composition"></div></details>
       <div id="vblock"><div class="sub">Вариант</div><div class="addons" id="variants"></div></div>
-      <div class="slider" id="slider"><div class="lab"><span id="sl-name"></span><b id="sl-val"></b></div><input type="range" id="range" aria-labelledby="sl-name"></div>
-      <div id="ablock"><div class="sub">Дополнительно</div><div class="addons" id="addons"></div></div>
-      <div id="booking-offer" class="incl" hidden>
-        <span></span>
-        <button class="share" id="choose-booking">Выбрать пакет «Запись»</button>
+      <div class="slider" id="slider">
+        <div class="lab"><label id="sl-name" for="quantity"></label><input id="quantity" type="number" inputmode="numeric"></div>
+        <div id="time-extra" hidden><label>Минут сверх полных часов <input id="minutes" type="number" min="0" inputmode="numeric" aria-describedby="volume-error"></label></div>
+        <p class="incl" id="volume-error" role="alert" hidden></p>
+        <input type="range" id="range" aria-labelledby="sl-name">
       </div>
+      <div id="ablock"><div class="sub">Дополнительно</div><div class="addons" id="addons"></div>
+        <div id="login-count" hidden><label>Дополнительных способов входа <input id="logins" type="number" min="1" max="99" inputmode="numeric"></label></div>
+      </div>
+      <div id="discounts" class="incl" hidden></div>
       <p class="incl" id="charges"></p>
       <details id="breakdown">
         <summary>Из чего складывается цена</summary>
         <dl></dl>
       </details>
       <button class="share" id="share"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M9 12C9 13.3807 7.88071 14.5 6.5 14.5C5.11929 14.5 4 13.3807 4 12C4 10.6193 5.11929 9.5 6.5 9.5C7.88071 9.5 9 10.6193 9 12Z" opacity=".5"/><path fill="currentColor" d="M14 6.5C14 7.88071 15.1193 9 16.5 9C17.8807 9 19 7.88071 19 6.5C19 5.11929 17.8807 4 16.5 4C15.1193 4 14 5.11929 14 6.5Z"/><path fill="currentColor" d="M14 17.5C14 18.8807 15.1193 20 16.5 20C17.8807 20 19 18.8807 19 17.5C19 16.1193 17.8807 15 16.5 15C15.1193 15 14 16.1193 14 17.5Z"/><path fill="currentColor" fill-rule="evenodd" d="M14.3141 7.65103L8.44497 11.3192L7.65002 10.0473L13.5192 6.37903L14.3141 7.65103ZM8.44497 12.6808L14.3141 16.349L13.5192 17.621L7.65002 13.9527L8.44497 12.6808Z" clip-rule="evenodd" opacity=".5"/></svg>Переслать расчёт</button>
-    </div><div class="calcbar"><div><div class="sum" id="sum"></div><div class="t" id="term"></div></div><button id="send">Отправить в бот ›</button></div></section>
+    </div><div class="calcbar"><div aria-live="polite"><s id="previous" hidden></s><div class="sum" id="sum"></div><div class="t" id="term"></div></div><button id="send" aria-label="Показать расчёт в чате бота">Расчёт в чат ›</button></div></section>
 
     <section class="screen" id="s-project"><div class="scroll" id="proj-scroll"><div id="proj"></div></div><button class="cta" id="proj-cta">Начать с расчёта</button></section>
 
@@ -359,7 +381,7 @@
 const BOT = 'ra_building_bot';
 // Telegram держит старую копию приложения до 10 минут и дольше. При открытии сверяем версию
 // с version.json и, если вышла новая, перезагружаемся на свежую (данные Telegram в адресе сохраняются)
-const APP_VERSION = '2026-12-21.2';
+const APP_VERSION = '2026-12-26.2';
 fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
   if (v && v !== APP_VERSION && !sessionStorage.getItem('reloaded-' + v)) {
     sessionStorage.setItem('reloaded-' + v, '1');
@@ -389,143 +411,326 @@ function replyText() {
 }
 
 // Каждая услуга сама описывает свой расчёт (поле calc): база, ползунок, варианты, допы
-let PR, S = { type: 'landing', count: 7, v: 0, on: new Set() };
-const typeOf = () => PR.services.find(s => s.id === S.type);
-const addonsFor = (id = S.type) => {
-  const opts = PR.services.find(s => s.id === id).calc.opts || [];
-  return PR.addons.filter(a => opts.includes(a.id));
-};
-const addonPrice = (a, id = S.type) => a.priceBy?.[id] ?? a.price;
-const variant = () => typeOf().calc.variants?.[S.v];
-const priceText = (n, c) => n ? rub(n) + (c.suffix || '') : 'бесплатно';
-function pick(id) {
-  if (S.type === id && !(id === 'redo' && S.v === 3)) return;
-  S.on.clear();
-  S.type = id; S.count = typeOf().calc.incl || 0; S.v = 0;
+function pricing(prices) {
+  const service = id => prices.services.find(s => s.id === id);
+  const addon = id => prices.addons.find(a => a.id === id);
+  const variant = state => service(state.type).calc.variants?.[state.v];
+  const site = state => service(variant(state)?.site || state.type);
+  function volume(state) {
+    // Поле числа страниц остаётся доступным и при переходе на лендинг.
+    if (state.type === 'redo' && state.v === 0) return { ...service('redo').calc.variants[1], incl: 1 };
+    return variant(state)?.unit ? variant(state) : site(state).calc;
+  }
+
+  function setVolume(state, count, minutes = 0) {
+    const vol = volume(state);
+    if (!Number.isSafeInteger(count) || count < 0 || !Number.isSafeInteger(minutes) || minutes < 0) return false;
+    if (minutes && vol.unit !== 'Часов') return false;
+    count += Math.floor(minutes / 60);
+    minutes %= 60;
+    if (count < vol.min || count > vol.max || (count - vol.min) % vol.step || (count === vol.max && minutes)) return false;
+    if (state.type === 'redo' && (state.v === 0 || state.v === 1)) state.v = count === 1 ? 0 : 1;
+    state.count = count;
+    state.minutes = minutes;
+    return true;
+  }
+  const options = state => prices.addons.filter(a => site(state).calc.opts?.includes(a.id));
+  const amount = (a, type) => a.credit ? -addon(a.credit).price : a.priceBy?.[type] ?? a.price;
+  const name = (a, type) => type === 'bot' && a.id === 'subs' ? 'Платный доступ в боте' : a.name;
+  const hours = state => `${state.count} ч` + (state.minutes ? ` ${state.minutes} мин` : '');
+
+  function initial(type, v = 0) {
+    const state = { type, v, on: new Set(), logins: 1, minutes: 0 };
+    for (const id of variant(state)?.includes || []) state.on.add(id);
+    state.count = volume(state).incl ?? 0;
+    return state;
+  }
+
+  function allowed(id, state) {
+    const type = site(state).id, on = state.on;
+    if (type === 'bot' && state.v !== 1) return id === 'urgent' || (state.v === 2 && id === 'mail');
+    if (type === 'redo' && !variant(state).price) return false;
+    if (id === 'renew') return type === 'shop' || on.has('pay') || on.has('haspay');
+    if (id === 'paid3d') return on.has('hero3d');
+    if (id === 'login' || id === 'subs') {
+      return ['app','extras','bot','miniapp'].includes(type) || on.has('cabinet') || on.has('hascabinet');
+    }
+    return true;
+  }
+
+  const incompatible = { card3d:'hero3d', hero3d:'card3d', botadd:'fullbot', fullbot:'botadd', pay:'haspay', haspay:'pay', cabinet:'hascabinet', hascabinet:'cabinet' };
+  // При изменении состава сохраняем сайт, объём и все применимые скидки.
+  function toggle(state, id) {
+    const on = state.on;
+    if (on.has(id)) on.delete(id);
+    else {
+      on.delete(incompatible[id]);
+      on.add(id);
+    }
+    for (const key of on) if (!allowed(key, state)) on.delete(key);
+    if (!on.has('login')) state.logins = 1;
+    const v = variant(state);
+    if (v?.site && !v.includes.every(key => on.has(key))) {
+      state.type = v.site;
+      state.v = 0;
+    }
+  }
+
+  // calc_<услуга>_<объём или код варианта>_<функции>[_<объём варианта>].
+  // Номера комплектов в старых ссылках не зависят от порядка карточек.
+  function decode(code) {
+    if (typeof code !== 'string' || code.length > 64) return null;
+    const match = /^calc_([a-z0-9-]+)_(\d+)_([a-z0-9]+)(?:_(\d+)(?:m(\d+))?)?$/.exec(code);
+    if (!match) return null;
+    const [, type, raw, codes, count, minutes] = match;
+    const c = service(type)?.calc, n = Number(raw);
+    if (!c || !Number.isSafeInteger(n)) return null;
+    if (type === 'pack' && n === 0) {
+      if (count || !['x','u'].includes(codes)) return null;
+      return decode(`calc_landing_${service('landing').calc.incl}_${codes}`);
+    }
+    const index = c.variants?.findIndex((v, i) => (v.code ?? i) === n);
+    if (index === -1 || (!c.variants && !c.unit && n !== 0)) return null;
+    const state = initial(type, index ?? 0), vol = volume(state);
+    if (count && (!c.variants || !vol.unit || (!variant(state).unit && !variant(state).site))) return null;
+    if (minutes && vol.unit !== 'Часов') return null;
+    if (vol.unit && !setVolume(state, c.variants ? Number(count ?? vol.incl) : n, Number(minutes || 0))) return null;
+    const opts = options(state), on = state.on;
+    const seen = new Set();
+    for (const [, key, qty] of (codes === 'x' ? '' : codes).matchAll(/(.)(\d*)/g)) {
+      if (seen.has(key)) return null;
+      seen.add(key);
+      // В старых расчётах дизайн покупали отдельно.
+      if (key === 'd' && !qty && ['landing','corp','shop'].includes(type)) continue;
+      const a = opts.find(o => o.code === key);
+      if (!a || (qty && (a.id !== 'login' || !/^[1-9]\d?$/.test(qty)))) return null;
+      if (qty) state.logins = Number(qty);
+      on.add(a.id);
+    }
+    // Старые ссылки на многостраничный сайт не различали готовый кабинет и отсутствие кабинета.
+    if (type === 'corp' && on.has('subs') && !on.has('cabinet')) on.add('hascabinet');
+    if (on.has('hero3d')) on.delete('card3d');
+    if ([...on].some(id => on.has(incompatible[id]) || !allowed(id, state))) return null;
+    if (type === 'extras' && !opts.some(a => on.has(a.id) && a.price)) return null;
+    return state;
+  }
+
+  function encode(state) {
+    const c = service(state.type).calc, v = variant(state), vol = volume(state);
+    const codes = options(state).filter(a => state.on.has(a.id) && !v?.includes?.includes(a.id))
+      .map(a => a.code + (a.id === 'login' && state.logins > 1 ? state.logins : '')).join('');
+    const fields = ['calc', state.type, c.unit ? state.count : v?.code ?? state.v, codes || 'x'];
+    if (v && vol.unit && (state.count !== vol.incl || state.minutes)) {
+      fields.push(state.count + (state.minutes ? 'm' + state.minutes : ''));
+    }
+    return fields.join('_');
+  }
+
+  function quote(state) {
+    const s = site(state), v = variant(state), vol = volume(state), on = state.on;
+    let base = s.calc.base ?? v.price;
+    const rows = [], notes = [], discounts = [];
+    const has = id => on.has(id);
+    const selected = options(state).filter(a => has(a.id));
+    let extra = 0, baseName = v?.site || !v ? s.short : v.name;
+    const timed = vol.unit === 'Часов';
+    if (timed) {
+      const minutes = state.count * 60 + state.minutes;
+      extra = Math.max(0, minutes - vol.incl * 60) * vol.per / 60;
+      if (s.id === 'support' && state.v === 0) {
+        const plus = s.calc.variants[1];
+        if (base + extra >= plus.price) {
+          base = plus.price;
+          baseName = plus.name;
+          extra = Math.max(0, minutes - plus.incl * 60) * plus.per / 60;
+          notes.push('Включена «Поддержка+» с отчётом о посещаемости. Первые 8 часов уже в цене.');
+        }
+      }
+    } else if (vol.unit) {
+      extra = Math.max(0, state.count - vol.incl) * vol.per;
+    }
+    if (s.id !== 'extras') rows.push([baseName, base]);
+    if (extra) rows.push([timed ? 'Правки сверх лимита' : `${vol.unit} сверх ${vol.incl} · ${state.count - vol.incl}`, extra]);
+    for (const a of selected) {
+      const qty = a.id === 'login' ? state.logins : 1;
+      const price = amount(a, s.id);
+      if (price) rows.push([name(a, s.id) + (qty > 1 ? ` × ${qty}` : ''), price * qty]);
+      if (a.id === 'lang') rows.push([a.name + ` (+${a.pct}%)`, Math.round((base + extra) * a.pct / 100)]);
+    }
+    const parts = new Set(on);
+    if (s.id === 'bot' && state.v > 0) parts.add(state.v === 1 ? 'fullbot' : 'botadd');
+    for (const d of prices.discounts) {
+      if (d.all.every(id => parts.has(id)) && (!d.any || d.any.some(id => parts.has(id)))) {
+        const line = ['Скидка · ' + d.name, -d.amount];
+        discounts.push(line);
+        rows.push(line);
+      }
+    }
+    const beforeRush = rows.reduce((sum, [,value]) => sum + value, 0);
+    const rush = has('urgent') ? addon('urgent').pct : 0;
+    if (rush && beforeRush) rows.push([`Срочность (+${rush}%)`, Math.round(beforeRush * rush / 100)]);
+    const total = rows.reduce((sum, [,value]) => sum + value, 0);
+    const normal = beforeRush - discounts.reduce((sum, [,value]) => sum + value, 0);
+    const full = normal + Math.round(normal * rush / 100);
+    const pack = service('pack').calc.variants.find(p => p.site === s.id && p.includes.length === on.size &&
+      p.includes.every(has) && state.count <= vol.incl);
+    const term = s.calc.suffix?.trim() || pack?.term || ((!extra && !on.size) ? v?.term || s.term : 'Срок уточним');
+    if (has('haspay')) notes.push('Используем действующую кассу. Новое подключение оплаты не учтено.');
+    if (has('urgent')) notes.push('После подтверждения срочности срок сократится на треть.');
+    if (['tpl','landing','corp','shop','3d','app'].includes(s.id)) notes.push('Подключение домена входит. Регистрацию и продление оплачиваете отдельно.');
+    if (['landing','corp','shop','3d','app'].includes(s.id)) notes.push('Оформление соцсетей в стоимость сайта не входит.');
+    if (has('pay') || has('renew') || s.id === 'shop') notes.push('Комиссии платёжного сервиса оплачиваются отдельно.');
+    if (has('mail') || has('booking') || has('login') || ['shop','app','bot'].includes(s.id)) notes.push('Платные уведомления и SMS оплачиваются отдельно.');
+    if (has('newsletter')) notes.push('Тариф сервиса рассылок и подготовка выпусков оплачиваются отдельно.');
+    const existingAccount = has('hascabinet') || (s.id === 'extras' && !has('cabinet') && (has('login') || has('subs')));
+    const accountNote = existingAccount ? 'Используем действующий кабинет. Доплаты за него нет.' : '';
+    return { total, full, rows, notes, accountNote, discounts, term: term === 'по согласованию' ? 'Срок уточним' : term, pack };
+  }
+  return { service, variant, site, volume, setVolume, options, amount, name, hours, initial, allowed, toggle, decode, encode, quote, incompatible };
 }
-// Та же формула, что в боте (bot.py: parse_calc)
-// useOld – посчитать по цене без скидки (для зачёркнутой цены у комплектов)
+
+let PR, calculator, S;
+const typeOf = () => calculator.service(S.type);
+const variant = () => calculator.variant(S);
+const calcCode = () => calculator.encode(S);
+const priceText = (n, c) => n ? rub(n) + (c.suffix || '') : 'бесплатно';
+const variantPrice = (v, c) => (v.cap ? 'до ' : '') + priceText(v.price, c);
+
+function pick(type, v) {
+  if (type === S?.type && v === undefined) return;
+  S = calculator.initial(type, v);
+}
+
+function switchVariant(index) {
+  if (S.v === index) return;
+  const next = calculator.initial(S.type, index);
+  const oldPreset = variant()?.includes || [];
+  const from = calculator.volume(S), to = calculator.volume(next);
+  const resetPages = S.type === 'redo' && (index === 0 || (index === 1 && S.count === 1));
+  if (to.unit && from.unit === to.unit && !resetPages) {
+    calculator.setVolume(next, Math.min(to.max, Math.max(to.min, S.count)), S.minutes);
+  }
+  // Переносим выбор клиента. Части исходного комплекта заменяет новый комплект.
+  for (const {id} of calculator.options(next)) {
+    if (S.on.has(id) && !oldPreset.includes(id) && !next.on.has(calculator.incompatible[id])) next.on.add(id);
+  }
+  for (const id of next.on) if (!calculator.allowed(id, next)) next.on.delete(id);
+  if (next.on.has('login')) next.logins = S.logins;
+  S = next;
+}
+function applyCalcCode(code) {
+  const state = calculator.decode(code);
+  if (!state) return false;
+  S = state;
+  return true;
+}
 function total(useOld = false, rows = null) {
-  const v = variant(), c = v || typeOf().calc;
-  const base = v ? (v.old || v.price) : c.base;
-  let sum = v && !useOld ? v.price : base;
-  rows?.push([v ? v.name : typeOf().short, base]);
-  if (sum < base) rows?.push(['Скидка за комплект', sum - base]);
-  if (c.unit && S.count > c.incl) {
-    const steps = (S.count - c.incl) / c.step;
-    sum += steps * c.per;
-    rows?.push([`${c.unit} сверх лимита · ${S.count - c.incl}`, steps * c.per]);
-  }
-  for (const a of addonsFor()) if (S.on.has(a.id) && a.price) {
-    const price = addonPrice(a);
-    sum += price;
-    rows?.push([a.name, price]);
-  }
-  if (S.on.has('urgent')) {
-    const before = sum;
-    sum += Math.round(sum * .3);
-    if (sum !== before) rows?.push(['Срочность (+30%)', sum - before]);
-  }
-  return sum;
+  const result = calculator.quote(S);
+  rows?.push(...result.rows);
+  return useOld ? result.full : result.total;
+}
+function calcTerm() {
+  return calculator.quote(S).term;
 }
 
 function renderBreakdown(rows, sum, c) {
-  rows.push(['Итого', sum]);
-  $('#breakdown dl').innerHTML = rows.map(([label, value], i) => {
-    const sign = value < 0 ? '−' : i && i < rows.length - 1 && value ? '+' : '';
-    return `<div><dt>${esc(label)}</dt><dd>${sign}${esc(priceText(Math.abs(value), c))}</dd></div>`;
+  $('#breakdown dl').innerHTML = [...rows, ['Итого', sum]].map(([label, value], i) => {
+    const sign = value < 0 ? '−' : i && i < rows.length && value ? '+' : '';
+    const price = i === rows.length ? (variant()?.cap ? 'до ' : '') + priceText(value, c) : priceText(Math.abs(value), {});
+    return `<div><dt>${esc(label)}</dt><dd>${sign}${esc(price)}</dd></div>`;
   }).join('');
 }
 
 // Сумма в калькуляторе быстро доезжает до нового значения за 0,15 с, без вспышек и цвета
 let shown = null;
-function tweenSum(to) {
+function tweenSum(to, cap) {
+  const prefix = cap ? 'до ' : '';
   const el = $('#sum');
   cancelAnimationFrame(tweenSum.r);
-  if (!to || shown === null || matchMedia('(prefers-reduced-motion: reduce)').matches) { shown = to; el.textContent = to ? rub(to) : 'Бесплатно'; return; }
+  if (!to || shown === null || matchMedia('(prefers-reduced-motion: reduce)').matches) { shown = to; el.textContent = to ? prefix + rub(to) : 'Бесплатно'; return; }
   const from = shown; shown = to;
   const t0 = performance.now();
   const step = now => { const u = ease(Math.min(1, (now - t0) / 150));
-    el.textContent = rub(from + (to - from) * u); if (u < 1) tweenSum.r = requestAnimationFrame(step); };
+    el.textContent = prefix + rub(from + (to - from) * u); if (u < 1) tweenSum.r = requestAnimationFrame(step); };
   tweenSum.r = requestAnimationFrame(step);
 }
 
-function calcTerm() {
-  const c = typeOf().calc, v = variant(), volume = v || c;
-  if (c.suffix) return c.suffix.trim();
-  if (S.on.size || (volume.unit && S.count > volume.incl) || v?.term === 'по согласованию') return 'Срок уточним';
-  return v?.term || typeOf().term;
+function optionLabel(a, type) {
+  if (a.pct) return `+${a.pct}%`;
+  const amount = calculator.amount(a, type);
+  return amount ? (amount < 0 ? '−' : '+') + rub(Math.abs(amount)) : 'Есть';
 }
 
-function charges(s, catalog = false) {
-  const notes = [];
-  if (['pack','tpl','landing','corp','shop','3d'].includes(s.id))
-    notes.push((s.id === 'pack' ? 'Подключение домена входит. ' : '') + 'Регистрацию и продление домена оплачиваете отдельно.');
-  if (s.id.startsWith('ai-')) notes.push('Использование нейросети оплачивается отдельно по тарифу сервиса.');
-  const pack = s.id === 'pack' && (catalog || ['Клуб','Запись'].includes(variant()?.name));
-  const has = id => catalog ? s.calc.opts?.includes(id) : S.on.has(id);
-  const extra = [];
-  if (pack || s.id === 'shop' || has('pay')) extra.push('комиссия платёжного сервиса');
-  if (pack || has('booking') || has('mail') || ['app','shop','corp','miniapp'].includes(s.id) || (s.id === 'bot' && (catalog || S.v === 1))) extra.push('платные уведомления');
-  if (extra.length) notes.push('Отдельно ' + (extra.length > 1 || extra[0].startsWith('платные') ? 'оплачиваются ' : 'оплачивается ') + extra.join(' и ') + '.');
-  return notes.join(' ');
+function optionHint(a, s) {
+  if (s.id === 'bot' && a.id === 'subs') return 'Проверим доступ по подписке и окончание срока. Приём оплаты добавляется отдельно.';
+  if (a.id === 'pay' && s.calc.opts.includes('renew')) return a.hint + ' После выбора доступно автопродление за 14 000 ₽.';
+  if (a.id === 'hero3d') return a.hint + ' Если модель уже оплачена в этом заказе, доплата 11 000 ₽.';
+  return a.hint;
 }
 
 function renderCalc() {
-  const s = typeOf(), c = s.calc;
+  const s = typeOf(), c = s.calc, v = variant(), site = calculator.site(S);
+  const { total: sum, full, notes, accountNote, term, rows, discounts, pack } = calculator.quote(S);
+  const empty = s.id === 'extras' && !sum;
   if (calcTouched) $('#invalid').hidden = true;
-  $('#send').disabled = $('#share').disabled = !$('#invalid').hidden;
+  $('#send').disabled = $('#share').disabled = !$('#invalid').hidden || empty;
   $('#types').value = $('#invalid').hidden ? (s.id === 'redo' && S.v === 3 ? 'audit' : s.id) : '';
-  const label = variant()?.name || s.name;
-  const items = [variant()?.hint, ...s.inc].filter(Boolean);
-  if (s.id === 'landing') items.push('Отзывы клиентов считаются одним блоком');
-  if (s.id === 'pack') items.push('Скидка только на этот состав');
-  if (s.id === 'bot' && !S.v) items.push('Дополнения кроме срочности доступны в полноценном боте');
-  if (s.id === 'tpl') items.push('Ваши тексты и фото, порядок блоков задан');
-  $('#incl').innerHTML = '<b>' + esc(label + ' · ' + priceText(variant()?.price ?? c.base, c)) + '</b><br>' + esc(items.join(' · '));
-  const discussion = s.more?.map(([name, price]) => name + ' (' + price + ')').join(', ');
-  $('#charges').textContent = [charges(s), discussion && discussion + '. Обсудим отдельно, в сумму не входит.'].filter(Boolean).join(' ');
-  const volume = variant() || c;
-  $('#slider').style.display = volume.unit ? '' : 'none';
+  const title = v ? `${v.name} · ${variantPrice(v, c)}` : s.name + (c.base ? ' · ' + priceText(c.base, c) : '');
+  const items = [v?.hint || s.desc, ...s.inc];
+  if (s.id === 'landing') items.push('Группа отзывов в одном блоке считается один раз.');
+  if (s.id === 'pack') items.push('Состав можно менять. Скидки за совместную настройку сохранятся для оставшихся функций.');
+  if (s.id === 'support') items.push(s.desc);
+  if (s.id === 'bot' && !S.v) items.push('Для оплаты, подписок и связи с CRM выберите полноценного бота.');
+  $('#existing-account').textContent = accountNote;
+  $('#existing-account').hidden = !accountNote;
+  $('#composition').innerHTML = '<b>' + esc(title) + '</b><br>' + esc(items.join(' · '));
+  if (s.more) notes.push(...s.more.map(([label, cost]) => `${label} (${cost}) в расчёт не входит.`));
+  $('#charges').textContent = notes.join(' ');
+  $('#charges').hidden = !notes.length;
+  const volume = calculator.volume(S), timed = volume.unit === 'Часов';
+  $('#volume-error').hidden = true;
+  $('#slider').hidden = !volume.unit;
   if (volume.unit) {
-    const r = $('#range');
-    r.min = volume.min; r.max = volume.max; r.step = volume.step; S.count = Math.min(volume.max, Math.max(volume.min, S.count)); r.value = S.count;
-    $('#sl-name').textContent = volume.unit + (S.count > volume.incl ? ` · сверх ${volume.incl}: +${rub(volume.per)} за ${volume.each}` : ` · ${volume.incl} входит в цену`);
-    $('#sl-val').textContent = S.count;
+    for (const field of [$('#range'), $('#quantity')]) {
+      field.min = volume.min;
+      field.max = volume.max;
+      field.step = volume.step;
+      field.value = S.count;
+    }
+    $('#sl-name').textContent = s.id === 'redo' && S.v === 0
+      ? 'Страниц · лендинг до 7 блоков'
+      : volume.unit + ` · сверх ${volume.incl} по ${rub(volume.per)} за ${volume.each}`;
+    $('#time-extra').hidden = !timed;
+    $('#minutes').value = S.minutes;
+    $('#minutes').disabled = S.count === volume.max;
   }
-  $('#vblock').style.display = c.variants ? '' : 'none';
-  if (c.variants) $('#variants').innerHTML = c.variants.map((v, i) => `<div class="addon${i === S.v ? ' on' : ''}" data-variant="${i}"><span class="n">${v.name}<small>${v.hint}</small></span>
-    <span class="v">${v.old ? `<s class="old">${rub(v.old)}</s>` : ''}${priceText(v.price, c)}</span><span class="radio"></span></div>`).join('');
-  const vis = addonsFor().filter(a => allowed(a, s.id, S.v, S.on));
-  for (const id of [...S.on]) if (!vis.some(a => a.id === id)) S.on.delete(id);
-  $('#ablock').style.display = vis.length ? '' : 'none';
-  $('#addons').innerHTML = vis.map(a => `<div class="addon${S.on.has(a.id) ? ' on' : ''}" data-addon="${a.id}"><span class="n">${a.name}<small>${a.id === 'pay' && c.opts.includes('renew') ? a.hint + '. После выбора доступно автосписание за 14 000 ₽' : a.id === 'subs' && s.id === 'bot' ? 'Разный доступ по тарифам. Оплата отдельно' : a.hint || ''}</small></span>
-    <span class="v">${a.pct ? '+' + a.pct + '%' : '+' + rub(addonPrice(a))}</span><span class="sw"><i></i></span></div>`).join('');
-  const rows = [], sum = total(false, rows);
-  const offer = $('#booking-offer');
-  const packs = PR.services.find(item => item.id === 'pack').calc.variants;
-  const index = packs.findIndex(item => item.name === 'Запись');
-  const booking = packs[index];
-  offer.hidden = !(S.on.has('booking') && S.on.has('pay') && booking);
-  if (!offer.hidden) {
-    const exact = s.id === 'landing' && S.count <= c.incl && S.on.size === 2 && booking.price < sum;
-    $('#choose-booking').hidden = !exact;
-    $('#booking-offer span').textContent = exact
-      ? `Комплект «Запись» стоит ${rub(booking.price)}. Экономия ${rub(sum - booking.price)}. Скидка только на этот состав.`
-      : `Скидка на «Запись» за ${rub(booking.price)} действует только на лендинг до 7 блоков с записью и оплатой. Ваш выбор рассчитан по отдельным ценам.`;
-    $('#choose-booking').onclick = () => {
-      calcTouched = true;
-      pick('pack');
-      S.v = index;
-      renderCalc();
-      $('#variants .on').scrollIntoView({block: 'center'});
-      haptic();
-    };
+  $('#vblock').hidden = !c.variants;
+  if (c.variants) $('#variants').innerHTML = c.variants.map((item, i) => `<div class="addon${i === S.v ? ' on' : ''}" data-variant="${i}"><span class="n">${item.name}<small>${c.suffix ? 'До ' + item.incl + ' ч' : item.term === 'по согласованию' ? 'Срок уточним' : item.term}</small></span>
+    <span class="v">${item.old ? `<s class="old">${rub(item.old)}</s>` : ''}${variantPrice(item, c)}</span><span class="radio"></span></div>`).join('');
+  const vis = calculator.options(S).filter(a => calculator.allowed(a.id, S));
+  $('#ablock').hidden = !vis.length;
+  $('#addons').innerHTML = vis.map(a => `<div class="addon${S.on.has(a.id) ? ' on' : ''}" data-addon="${a.id}"><span class="n">${calculator.name(a, site.id)}<small>${optionHint(a, site)}</small></span>
+    <span class="v">${optionLabel(a, site.id)}</span><span class="sw"><i></i></span></div>`).join('');
+  $('#login-count').hidden = !S.on.has('login');
+  $('#logins').value = S.logins;
+  const offer = $('#discounts');
+  offer.hidden = !discounts.length;
+  offer.textContent = (pack ? `Комплект «${pack.name}». ` : '') + discounts.map(([label, value]) => `${label} −${rub(-value)}`).join(' · ');
+  $('#previous').hidden = full <= sum;
+  $('#previous').textContent = full > sum ? rub(full) : '';
+  $('#breakdown').hidden = empty;
+  if (empty) {
+    cancelAnimationFrame(tweenSum.r);
+    shown = null;
+    $('#sum').textContent = 'Выберите';
+    $('#term').textContent = 'нужные функции';
+    clearTimeout(saveCalc.t);
+    return;
   }
   renderBreakdown(rows, sum, c);
-  tweenSum(sum);
+  tweenSum(sum, v?.cap);
   saveCalc();
-  $('#term').textContent = calcTerm();
+  $('#term').textContent = term;
 }
 
 const ease = t => 1 - Math.pow(1 - t, 3);
@@ -548,7 +753,7 @@ for (const film of workFilms) {
 }
 function go(id) {
   if (cur === 'works' && id !== 'works') workFilms.forEach(film => film.pause());
-  if (id === 'lead') { openTg(`https://t.me/${BOT}?start=lead`); return tg?.close(); }
+  if (id === 'lead') return toast('Приём заявок приостановлен. Калькулятор доступен.');
   if (id === 'manager') return openTg('https://t.me/ra_studio_manager');
   // нижние вкладки не накрыты затемнением: уходя с экрана, закрываем карточку услуги
   if ($('#app').classList.contains('sheet-open')) closeSheet();
@@ -576,75 +781,44 @@ function back() {
 }
 tg?.BackButton?.onClick(back);
 function openSheet(id) {
-  const s = PR.services.find(x => x.id === id), c = s.calc;
+  const s = calculator.service(id), c = s.calc;
   const rows = list => `<div class="list">${list.map(([k, v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>`;
-  // Срочность есть почти везде, в карточке её не повторяем
   const more = [
     ...(c.unit ? [[`Сверх ${c.incl}, за ${c.each}`, '+' + rub(c.per)]] : []),
-    ...addonsFor(id).filter(a => a.price).map(a => [a.name + (a.id === "renew" ? " (с онлайн-оплатой)" : ""), '+' + rub(addonPrice(a, id))]),
-    ...(c.variants || []).filter(v => v.unit).map(v => [v.name + ", за страницу сверх " + v.incl, "+" + rub(v.per)]),
-    ];
+    ...calculator.options(calculator.initial(id)).filter(a => a.id !== 'urgent' && !a.credit && a.id !== 'haspay' && a.id !== 'hascabinet' && id !== 'pack')
+      .map(a => [calculator.name(a, id) + (a.id === 'renew' ? ' (с онлайн-оплатой)' : '') + (a.id === 'login' ? ' (за каждый)' : ''), optionLabel(a, id)]),
+  ];
+  const notes = [];
+  if (['pack','tpl','landing','corp','shop','3d','app'].includes(id)) notes.push('Регистрацию и продление домена оплачиваете отдельно.');
+  if (['pack','landing','corp','shop','3d','app'].includes(id)) notes.push('Оформление соцсетей в стоимость сайта не входит.');
+  if (id !== 'support') notes.push('Срочность +30% после скидок за ускоряемые работы. По согласованию сократим срок на треть.');
+  if (c.opts?.includes('lang') || id === 'pack') notes.push('Английская версия +20% к цене сайта, текстовых блоков и страниц без технических функций.');
+  if (c.opts?.includes('hero3d')) notes.push('Одна модель входит в заставку. Если она оплачена в этом заказе, доплата составит 11 000 ₽.');
+  if (id === 'bot') notes.push('Оплату, платный доступ и связь с сайтом или CRM подключаем только к полноценному боту. Скидка за письма с ним или ботом к сайту составляет 3 000 ₽.');
+  if (id === 'extras') notes.push('Тарифы, оплата и продление вместе 37 000 ₽, с кабинетом 62 000 ₽.');
   $('#sheet-body').innerHTML = `<h2 style="margin-top:8px">${s.name}</h2><p class="pline"><b>${s.price}</b> · ${s.term}</p><p class="lead">${s.desc}</p>
     ${s.inc.length ? `<div class="sub">Входит в цену</div><div class="list">${s.inc.map(i => `<div class="ok">${i}</div>`).join('')}</div>` : ''}
-    ${c.variants ? `<div class="sub">Варианты</div>${rows(c.variants.map(v => [`<b>${v.name}</b><br>${v.hint}`, (v.old ? `<s class="old">${rub(v.old)}</s>` : '') + priceText(v.price, c)]))}` : ''}
-    ${more.length ? `<div class="sub">${id === 'bot' ? 'Только для полноценного бота' : 'Дополнительно'}</div>${rows(more)}` : ''}
+    ${c.variants ? `<div class="sub">Варианты</div>${rows(c.variants.map(v => [`<b>${v.name}</b><br>${v.hint}<br>${v.term}`, (v.old ? `<s class="old">${rub(v.old)}</s>` : '') + variantPrice(v, c)]))}` : ''}
+    ${more.length ? `<div class="sub">Дополнительно</div>${rows(more)}` : ''}
     ${s.more ? `<div class="sub">Обсудим отдельно, в расчёт не входит</div>${rows(s.more)}` : ''}
-    <p class="incl">${charges(s, true)}</p>`;
+    <p class="incl">${notes.join(' ')}</p>`;
   $('#sheet').dataset.svc = id;
   $('#sheet-body').scrollTop = 0;
   $('#app').classList.add('sheet-open'); syncBack(); haptic();
 }
 const closeSheet = () => { $('#app').classList.remove('sheet-open'); syncBack(); };
 
-// Расчёт кодируется строкой calc_<услуга>_<кол-во или номер варианта>_<коды допов>:
-// так он уходит в бота и так же пересылается другому человеку
-function calcCode() {
-  const c = typeOf().calc, codes = addonsFor().filter(a => S.on.has(a.id)).map(a => a.code).join('');
-  // Для вариантов с ползунком пятое поле хранит число страниц.
-  return ['calc', S.type, c.unit ? S.count : c.variants ? S.v : 0, codes || 'x'].join('_') + (variant()?.unit ? '_' + S.count : '');
-}
-// Открыть калькулятор с теми же настройками по ссылке ?startapp=calc_...
-function allowed(a, type, v, on) {
-  if (type === 'bot' && v === 0) return a.id === 'urgent';
-  if (type === 'redo' && v === 3) return false;
-  return a.id !== 'renew' || on.has('pay');
-}
-function applyCalcCode(code) {
-  if (typeof code !== 'string') return false;
-  const parts = code.split('_');
-  const [prefix, type, raw, codes] = parts;
-  if ((parts.length !== 4 && parts.length !== 5) || prefix !== 'calc' || !/^\d+$/.test(raw) || !codes) return false;
-  const svc = PR.services.find(x => x.id === type);
-  const n = Number(raw);
-  if (!svc || !Number.isSafeInteger(n)) return false;
-  const c = svc.calc, on = new Set();
-  const v = c.variants?.[n];
-  if (parts.length === 5 && (!v?.unit || !/^\d+$/.test(parts[4]))) return false;
-  if (codes !== 'x') {
-    const options = addonsFor(type);
-    for (const key of codes) {
-      const addon = options.find(a => a.code === key);
-      if (!addon || on.has(addon.id)) return false;
-      on.add(addon.id);
-    }
-  }
-  if (c.variants ? !v : !c.unit && n !== 0) return false;
-  if (on.has('hero3d')) on.delete('card3d');
-  if (!on.has('pay')) on.delete('renew');
-  if (addonsFor(type).some(a => on.has(a.id) && !allowed(a, type, n, on))) return false;
-  const volume = v || c;
-  const count = v ? Number(parts[4] ?? v.incl ?? 0) : n;
-  if (volume.unit && (count < volume.min || count > volume.max || (count - volume.min) % volume.step)) return false;
-  S = { type, count, v: v ? n : 0, on };
-  return true;
-}
 // Последний расчёт помним в облаке Telegram (на всех устройствах человека), в браузере – в localStorage
 const cloud = () => tg?.CloudStorage && tg.isVersionAtLeast?.('6.9') ? tg.CloudStorage : null;
 let calcReady = false, calcTouched = false;
 function saveCalc() {
-  if (!calcReady || !$('#invalid').hidden) return;
   clearTimeout(saveCalc.t);
-  saveCalc.t = setTimeout(() => { const v = calcCode(); try { cloud() ? cloud().setItem('calc', v) : localStorage.setItem('ra-calc', v); } catch {} }, 500);
+  if (!calcReady || !$('#invalid').hidden) return;
+  const code = calcCode();
+  if (!calculator.decode(code)) return;
+  saveCalc.t = setTimeout(() => {
+    try { cloud() ? cloud().setItem('calc', code) : localStorage.setItem('ra-calc', code); } catch {}
+  }, 500);
 }
 const loadCalc = () => new Promise(res => {
   try { cloud() ? cloud().getItem('calc', (e, v) => res(e ? null : v)) : res(localStorage.getItem('ra-calc')); } catch { res(null); }
@@ -652,11 +826,11 @@ const loadCalc = () => new Promise(res => {
 });
 // «Переслать расчёт»: ссылка открывает тот же расчёт у партнёра, бухгалтера, кого угодно
 function shareCalc() {
-  const s = typeOf(), c = s.calc, sum = total();
+  const s = typeOf(), sum = total();
   const link = `https://t.me/${BOT}?startapp=${calcCode()}`;
   const term = calcTerm();
-  const name = s.name + (variant() ? ' «' + variant().name + '»' : '');
-  const text = `Расчёт в R&A Building: ${name}, ${sum ? rub(sum) : 'бесплатно'}, ${term}. По ссылке откроется с теми же настройками`;
+  const name = (variant()?.name || s.name) + (calculator.volume(S).unit === 'Часов' ? ' · ' + calculator.hours(S) : '');
+  const text = `Расчёт R&A Building · ${name}, ${variant()?.cap ? 'до ' : ''}${sum ? rub(sum) : 'бесплатно'}, ${term}. По ссылке откроется с теми же настройками`;
   haptic();
   openTg(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
 }
@@ -1096,14 +1270,14 @@ document.addEventListener('click', e => {
   else if (el.dataset.tab) go(el.dataset.tab);
   else if (el.dataset.svc) openSheet(el.dataset.svc);
   else if (el.dataset.type) { calcTouched = true; pick(el.dataset.type); renderCalc(); haptic(); }
-  else if (el.dataset.variant) { calcTouched = true; if (S.v !== +el.dataset.variant) { S.v = +el.dataset.variant; S.count = variant().incl || 0; } renderCalc(); haptic(); }
+  else if (el.dataset.variant) {
+    calcTouched = true;
+    switchVariant(+el.dataset.variant);
+    renderCalc(); haptic();
+  }
   else if (el.dataset.addon) {
     calcTouched = true;
-    const id = el.dataset.addon;
-    if (id === 'pay' && S.on.has('pay')) S.on.delete('renew');
-    if (id === 'hero3d') S.on.delete('card3d');
-    if (id === 'card3d') S.on.delete('hero3d');
-    S.on.has(id) ? S.on.delete(id) : S.on.add(id);
+    calculator.toggle(S, el.dataset.addon);
     renderCalc(); haptic();
   }
   else if (el.id === 'send') sendToBot();
@@ -1117,7 +1291,28 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'confirm-code') confirmDelete();
   if (e.key === 'Escape' && $('#app').classList.contains('confirm-open')) closeConfirm();
 });
-$('#range').addEventListener('input', e => { calcTouched = true; S.count = +e.target.value; renderCalc(); });
+function setQuantity(input, key) {
+  const value = input.valueAsNumber;
+  const vol = calculator.volume(S);
+  if (key === 'logins') {
+    if (!input.value || !input.validity.valid) { input.value = S.logins; return; }
+    S.logins = value;
+  } else if (!calculator.setVolume(S, key === 'count' ? value : S.count, key === 'minutes' ? value : S.minutes)) {
+    input.value = S[key];
+    const error = $('#volume-error');
+    error.textContent = vol.unit === 'Часов'
+      ? `Укажите целые часы и минуты. Допустимо от ${vol.min} до ${vol.max} ч. В расчёте осталось ${calculator.hours(S)}.`
+      : `Укажите целое число от ${vol.min} до ${vol.max}. В расчёте осталось ${S.count}.`;
+    error.hidden = false;
+    return;
+  }
+  calcTouched = true;
+  renderCalc();
+}
+$('#range').addEventListener('input', e => setQuantity(e.target, 'count'));
+for (const [id, key] of [['quantity','count'], ['minutes','minutes'], ['logins','logins']]) {
+  $('#' + id).addEventListener('change', e => setQuantity(e.target, key));
+}
 
 // Метка версии в адресе: иначе Telegram отдаёт старый файл цен из своего кэша
 fetch('prices.json?v=' + APP_VERSION).then(r => {
@@ -1125,6 +1320,8 @@ fetch('prices.json?v=' + APP_VERSION).then(r => {
   return r.json();
 }).then(p => {
   PR = p;
+  calculator = pricing(PR);
+  pick('landing');
   const card = s => `<div class="svc" data-svc="${s.id}"><div class="top"><b>${s.name}</b><span class="p">${s.price}</span></div>
     <div class="who">${s.who}</div><div class="term">${s.term}</div></div>`;
   const byId = Object.fromEntries(PR.services.map(s => [s.id, s]));
@@ -1139,7 +1336,7 @@ fetch('prices.json?v=' + APP_VERSION).then(r => {
     bot: 'Принимать заявки в Telegram', 'ai-helper': 'Отвечать на частые вопросы',
     'ai-consultant': 'Консультировать и продавать', app: 'Управлять заказами',
     miniapp: 'Открыть сервис в Telegram', redo: 'Проверить или обновить сайт',
-    brand: 'Создать логотип и стиль', support: 'Обслуживать сайт'
+    extras: 'Добавить функции на готовый сайт', support: 'Обслуживать сайт'
   };
   $('#types').innerHTML = '<option value="" disabled>Выберите задачу</option>' +
     Object.entries(goals).map(([id, goal]) => `<option value="${id}">${goal}</option>`).join('') +
@@ -1147,8 +1344,7 @@ fetch('prices.json?v=' + APP_VERSION).then(r => {
   $('#types').onchange = e => {
     calcTouched = true;
     const audit = e.target.value === 'audit';
-    pick(audit ? 'redo' : e.target.value);
-    if (audit) { S.v = 3; S.count = 0; }
+    pick(audit ? 'redo' : e.target.value, audit ? 3 : 0);
     renderCalc(); haptic();
   };
   const params = new URLSearchParams(location.search);
