@@ -146,6 +146,9 @@
   }
   .sw { width: 42px; height: 26px; border-radius: 13px; background: var(--soft); position: relative; flex: none; transition: background .2s; }
   .sw i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
+  #addons .model-heading { margin: 0; padding: 10px 16px; color: var(--accent); background: var(--sand); }
+  .addon[data-addon="catalog3d"] .v { white-space: normal; text-align: right; max-width: 105px; }
+  .calcbar #sum.agreed { font: 500 16px/1.15 "Inter Tight"; white-space: normal; }
   .addon.on .sw { background: var(--accent); } .addon.on .sw i { transform: translateX(16px); }
   .calcbar { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 68px; border-radius: 20px; background: var(--dark); color: #fffaf5;
              display: flex; align-items: center; padding: 0 8px 0 20px; z-index: 5; box-shadow: 0 8px 24px rgba(31,29,26,.18); }
@@ -298,7 +301,7 @@
         <div class="tile wide" data-go="calc"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M3.46447 20.5355C4.92893 22 7.28595 22 12 22C16.714 22 19.0711 22 20.5355 20.5355C22 19.0711 22 16.714 22 12C22 7.28595 22 4.92893 20.5355 3.46447C19.0711 2 16.714 2 12 2C7.28595 2 4.92893 2 3.46447 3.46447C2 4.92893 2 7.28595 2 12C2 16.714 2 19.0711 3.46447 20.5355Z" opacity=".5"/><path fill="currentColor" fill-rule="evenodd" d="M8 5.75C8.41421 5.75 8.75 6.08579 8.75 6.5L8.75 7.75002H10C10.4142 7.75002 10.75 8.0858 10.75 8.50002C10.75 8.91423 10.4142 9.25002 10 9.25002H8.75V10.5C8.75 10.9142 8.41421 11.25 8 11.25C7.58579 11.25 7.25 10.9142 7.25 10.5L7.25 9.25002L6 9.25002C5.58579 9.25002 5.25 8.91423 5.25 8.50002C5.25 8.0858 5.58579 7.75002 6 7.75002H7.25L7.25 6.5C7.25 6.08579 7.58579 5.75 8 5.75ZM13.25 8.5C13.25 8.08579 13.5858 7.75 14 7.75H18C18.4142 7.75 18.75 8.08579 18.75 8.5C18.75 8.91421 18.4142 9.25 18 9.25H14C13.5858 9.25 13.25 8.91421 13.25 8.5ZM13.25 14.5C13.25 14.0858 13.5858 13.75 14 13.75H18C18.4142 13.75 18.75 14.0858 18.75 14.5C18.75 14.9142 18.4142 15.25 18 15.25H14C13.5858 15.25 13.25 14.9142 13.25 14.5ZM5.96967 13.9697C6.26256 13.6768 6.73744 13.6768 7.03033 13.9697L8.00001 14.9394L8.96967 13.9697C9.26256 13.6768 9.73744 13.6768 10.0303 13.9697C10.3232 14.2626 10.3232 14.7375 10.0303 15.0304L9.06067 16L10.0303 16.9697C10.3232 17.2626 10.3232 17.7374 10.0303 18.0303C9.73742 18.3232 9.26255 18.3232 8.96966 18.0303L8.00001 17.0607L7.03034 18.0304C6.73745 18.3232 6.26258 18.3232 5.96968 18.0304C5.67679 17.7375 5.67679 17.2626 5.96968 16.9697L6.93935 16L5.96967 15.0304C5.67678 14.7375 5.67678 14.2626 5.96967 13.9697ZM13.25 17.5C13.25 17.0858 13.5858 16.75 14 16.75H18C18.4142 16.75 18.75 17.0858 18.75 17.5C18.75 17.9142 18.4142 18.25 18 18.25H14C13.5858 18.25 13.25 17.9142 13.25 17.5Z" clip-rule="evenodd"/></svg></span><div><b>Рассчитать стоимость</b><br><span>по составу работ</span></div><span class="arrow">›</span></div>
         <div class="tile" data-go="services"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="currentColor" opacity=".5"><path d="M17.5 13C19.6213 13 20.6818 13.0002 21.3408 13.6592C21.9998 14.3182 22 15.3787 22 17.5C22 19.6213 21.9998 20.6818 21.3408 21.3408C20.6818 21.9998 19.6213 22 17.5 22C15.3787 22 14.3182 21.9998 13.6592 21.3408C13.0002 20.6818 13 19.6213 13 17.5C13 15.3787 13.0002 14.3182 13.6592 13.6592C14.3182 13.0002 15.3787 13 17.5 13Z"/><path d="M6.5 2C8.62132 2 9.68181 2.00017 10.3408 2.65918C10.9998 3.31819 11 4.37868 11 6.5C11 8.62132 10.9998 9.68181 10.3408 10.3408C9.68181 10.9998 8.62132 11 6.5 11C4.37868 11 3.31819 10.9998 2.65918 10.3408C2.00017 9.68181 2 8.62132 2 6.5C2 4.37868 2.00017 3.31819 2.65918 2.65918C3.31819 2.00017 4.37868 2 6.5 2Z"/></g><path fill="currentColor" d="M6.5 13C8.62132 13 9.68181 13.0002 10.3408 13.6592C10.9998 14.3182 11 15.3787 11 17.5C11 19.6213 10.9998 20.6818 10.3408 21.3408C9.68181 21.9998 8.62132 22 6.5 22C4.37868 22 3.31819 21.9998 2.65918 21.3408C2.00017 20.6818 2 19.6213 2 17.5C2 15.3787 2.00017 14.3182 2.65918 13.6592C3.31819 13.0002 4.37868 13 6.5 13Z"/><path fill="currentColor" d="M17.5 2C19.6213 2 20.6818 2.00017 21.3408 2.65918C21.9998 3.31819 22 4.37868 22 6.5C22 8.62132 21.9998 9.68181 21.3408 10.3408C20.6818 10.9998 19.6213 11 17.5 11C15.3787 11 14.3182 10.9998 13.6592 10.3408C13.0002 9.68181 13 8.62132 13 6.5C13 4.37868 13.0002 3.31819 13.6592 2.65918C14.3182 2.00017 15.3787 2 17.5 2Z"/></svg></span><div><b>Услуги</b><br><span>что входит</span></div></div>
         <div class="tile" data-go="lead"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.796 18.204L21.512 2.488c-.988-.989-2.86-.364-6.606.884l-9.331 3.11c-2.082.694-3.123 1.041-3.439 1.804q-.112.271-.133.564c-.059.824.717 1.6 2.269 3.151l.283.283c.254.254.382.382.478.523c.19.28.297.607.31.945c.008.171-.019.35-.072.705c-.196 1.304-.294 1.956-.179 2.458c.114.495.362.938.704 1.289" clip-rule="evenodd"/><path fill="currentColor" d="m17.498 18.486l3.13-9.392c1.25-3.745 1.873-5.617.885-6.606L5.797 18.204c.348.356.794.617 1.296.74c.5.122 1.153.033 2.46-.144l.071-.01c.369-.05.553-.075.73-.064c.32.02.63.124.898.303c.147.099.278.23.541.493l.251.251c1.51 1.51 2.266 2.265 3.067 2.226c.22-.01.438-.062.64-.151c.734-.323 1.072-1.336 1.747-3.362" opacity=".5"/></svg></span><div><b>Заявки</b><br><span>приём на паузе</span></div></div>
-        <div class="tile" data-go="works"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="16" rx="4" fill="currentColor" opacity=".35"/><path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M3 12q9 4 18 0M12 13v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Работы</b><br><span>2 проекта</span></div></div>
+        <div class="tile" data-go="works"><span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="16" rx="4" fill="currentColor" opacity=".35"/><path d="M8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M3 12q9 4 18 0M12 13v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Работы</b><br><span>3 проекта</span></div></div>
       </div>
       <div class="rowlink tap" data-go="project"><span id="home-proj-l">Уже работаете с нами?</span><a><b id="home-proj-r">Мой проект</b><span class="arrow">›</span></a></div>
       <div class="rowlink tap" data-go="manager"><span>Ежедневно с 9 до 22 по Москве<br><span id="reply">Отвечаем в течение часа</span></span><a>@ra_studio_manager</a></div>
@@ -308,6 +311,12 @@
     <section class="screen" id="s-works">
       <div class="scroll">
         <h2>Работы</h2>
+        <article>
+          <span class="eyebrow">Демо магазина мебели</span>
+          <h3>Vetta</h3>
+          <p>Рассмотрите гостиную и отдельные предметы коллекции в 3D. Это демонстрационный магазин, заказы в нём не принимаются.</p>
+          <a class="pdf-link" href="https://rabuilding.ru/vetta/" target="_blank" rel="noopener">Посмотреть Vetta в 3D ↗</a>
+        </article>
         <article>
           <header>
             <div><span class="eyebrow">Каталог услуг</span><h3>KOLDMAN</h3></div>
@@ -330,7 +339,7 @@
 
     <section class="screen" id="s-services"><div class="scroll">
       <h2>Услуги</h2><p class="lead">Нажмите, чтобы увидеть, что входит и что меняет цену</p>
-      <a class="pdf-link" href="RA Building прайс-лист.pdf?v=bb487f39" target="_blank" rel="noopener">Открыть прайс в PDF · 11 страниц</a>
+      <a class="pdf-link" href="RA Building прайс-лист.pdf?v=2026-12-26.3" target="_blank" rel="noopener">Открыть прайс в PDF</a>
       <div id="svc-list"></div>
     </div></section>
 
@@ -381,7 +390,7 @@
 const BOT = 'ra_building_bot';
 // Telegram держит старую копию приложения до 10 минут и дольше. При открытии сверяем версию
 // с version.json и, если вышла новая, перезагружаемся на свежую (данные Telegram в адресе сохраняются)
-const APP_VERSION = '2026-12-26.2';
+const APP_VERSION = '2026-12-26.3';
 fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(({ v }) => {
   if (v && v !== APP_VERSION && !sessionStorage.getItem('reloaded-' + v)) {
     sessionStorage.setItem('reloaded-' + v, '1');
@@ -449,7 +458,7 @@ function pricing(prices) {
   function allowed(id, state) {
     const type = site(state).id, on = state.on;
     if (type === 'bot' && state.v !== 1) return id === 'urgent' || (state.v === 2 && id === 'mail');
-    if (type === 'redo' && !variant(state).price) return false;
+    if (type === 'redo' && (!variant(state).price || (state.v === 4 && id !== 'urgent'))) return false;
     if (id === 'renew') return type === 'shop' || on.has('pay') || on.has('haspay');
     if (id === 'paid3d') return on.has('hero3d');
     if (id === 'login' || id === 'subs') {
@@ -458,12 +467,14 @@ function pricing(prices) {
     return true;
   }
 
-  const incompatible = { card3d:'hero3d', hero3d:'card3d', botadd:'fullbot', fullbot:'botadd', pay:'haspay', haspay:'pay', cabinet:'hascabinet', hascabinet:'cabinet' };
+  const models = ['card3d','hero3d','catalog3d'];
+  const incompatible = { botadd:'fullbot', fullbot:'botadd', pay:'haspay', haspay:'pay', cabinet:'hascabinet', hascabinet:'cabinet' };
   // При изменении состава сохраняем сайт, объём и все применимые скидки.
   function toggle(state, id) {
     const on = state.on;
     if (on.has(id)) on.delete(id);
     else {
+      if (models.includes(id)) for (const other of models) on.delete(other);
       on.delete(incompatible[id]);
       on.add(id);
     }
@@ -480,9 +491,14 @@ function pricing(prices) {
   // Номера комплектов в старых ссылках не зависят от порядка карточек.
   function decode(code) {
     if (typeof code !== 'string' || code.length > 64) return null;
-    const match = /^calc_([a-z0-9-]+)_(\d+)_([a-z0-9]+)(?:_(\d+)(?:m(\d+))?)?$/.exec(code);
+    const match = /^calc_([a-z0-9-]+)_(\d+)_([a-z0-9Z]+)(?:_(\d+)(?:m(\d+))?)?$/.exec(code);
     if (!match) return null;
     const [, type, raw, codes, count, minutes] = match;
+    // Старый 3D-сайт теперь соответствует сайту компании с заставкой.
+    if (type === '3d') {
+      if (Number(raw) !== 0 || count || !/^(?:x|[pbjenru]+)$/.test(codes)) return null;
+      return decode(`calc_corp_${service('corp').calc.incl}_h${codes === 'x' ? '' : codes}`);
+    }
     const c = service(type)?.calc, n = Number(raw);
     if (!c || !Number.isSafeInteger(n)) return null;
     if (type === 'pack' && n === 0) {
@@ -509,9 +525,13 @@ function pricing(prices) {
     }
     // Старые ссылки на многостраничный сайт не различали готовый кабинет и отсутствие кабинета.
     if (type === 'corp' && on.has('subs') && !on.has('cabinet')) on.add('hascabinet');
-    if (on.has('hero3d')) on.delete('card3d');
+    if (on.has('catalog3d')) {
+      on.delete('card3d');
+      on.delete('hero3d');
+      on.delete('paid3d');
+    } else if (on.has('hero3d')) on.delete('card3d');
     if ([...on].some(id => on.has(incompatible[id]) || !allowed(id, state))) return null;
-    if (type === 'extras' && !opts.some(a => on.has(a.id) && a.price)) return null;
+    if (type === 'extras' && !opts.some(a => on.has(a.id) && (a.price || a.negotiated))) return null;
     return state;
   }
 
@@ -552,12 +572,13 @@ function pricing(prices) {
     if (s.id !== 'extras') rows.push([baseName, base]);
     if (extra) rows.push([timed ? 'Правки сверх лимита' : `${vol.unit} сверх ${vol.incl} · ${state.count - vol.incl}`, extra]);
     for (const a of selected) {
+      if (a.credit || a.negotiated) continue;
       const qty = a.id === 'login' ? state.logins : 1;
       const price = amount(a, s.id);
-      if (price) rows.push([name(a, s.id) + (qty > 1 ? ` × ${qty}` : ''), price * qty]);
+      if (price) rows.push([(a.id === 'card3d' ? 'Одна простая 3D-модель' : name(a, s.id)) + (qty > 1 ? ` × ${qty}` : ''), price * qty]);
       if (a.id === 'lang') rows.push([a.name + ` (+${a.pct}%)`, Math.round((base + extra) * a.pct / 100)]);
     }
-    const parts = new Set(on);
+    const parts = new Set(on).add(s.id);
     if (s.id === 'bot' && state.v > 0) parts.add(state.v === 1 ? 'fullbot' : 'botadd');
     for (const d of prices.discounts) {
       if (d.all.every(id => parts.has(id)) && (!d.any || d.any.some(id => parts.has(id)))) {
@@ -569,6 +590,9 @@ function pricing(prices) {
     const beforeRush = rows.reduce((sum, [,value]) => sum + value, 0);
     const rush = has('urgent') ? addon('urgent').pct : 0;
     if (rush && beforeRush) rows.push([`Срочность (+${rush}%)`, Math.round(beforeRush * rush / 100)]);
+    // Уже внесённая оплата не меняет базу для срочности.
+    const paid = has('paid3d') ? -amount(addon('paid3d'), s.id) : 0;
+    if (paid) rows.push(['Уже оплачено за ту же модель в этом заказе', -paid]);
     const total = rows.reduce((sum, [,value]) => sum + value, 0);
     const normal = beforeRush - discounts.reduce((sum, [,value]) => sum + value, 0);
     const full = normal + Math.round(normal * rush / 100);
@@ -584,7 +608,7 @@ function pricing(prices) {
     if (has('newsletter')) notes.push('Тариф сервиса рассылок и подготовка выпусков оплачиваются отдельно.');
     const existingAccount = has('hascabinet') || (s.id === 'extras' && !has('cabinet') && (has('login') || has('subs')));
     const accountNote = existingAccount ? 'Используем действующий кабинет. Доплаты за него нет.' : '';
-    return { total, full, rows, notes, accountNote, discounts, term: term === 'по согласованию' ? 'Срок уточним' : term, pack };
+    return { total, full, paid, rows, notes, accountNote, discounts, term: term === 'по согласованию' ? 'Срок уточним' : term, pack };
   }
   return { service, variant, site, volume, setVolume, options, amount, name, hours, initial, allowed, toggle, decode, encode, quote, incompatible };
 }
@@ -633,10 +657,19 @@ function calcTerm() {
   return calculator.quote(S).term;
 }
 
-function renderBreakdown(rows, sum, c) {
-  $('#breakdown dl').innerHTML = [...rows, ['Итого', sum]].map(([label, value], i) => {
-    const sign = value < 0 ? '−' : i && i < rows.length && value ? '+' : '';
-    const price = i === rows.length ? (variant()?.cap ? 'до ' : '') + priceText(value, c) : priceText(Math.abs(value), {});
+const agreed = 'По договорённости';
+const noModels = 'Без стоимости 3D-моделей';
+function renderBreakdown(rows, sum, c, catalog, paid) {
+  const label = catalog ? noModels : paid ? 'К оплате' : 'Итого';
+  const lines = [...rows];
+  if (paid) lines.splice(-1, 0, ['Полная стоимость заказа', sum + paid]);
+  if (catalog) lines.push(['3D для каталога', null]);
+  if (sum || !catalog) lines.push([label, sum]);
+  $('#breakdown dl').innerHTML = lines.map(([label, value], i) => {
+    if (value === null) return `<div><dt>${label}</dt><dd>${agreed}</dd></div>`;
+    const subtotal = paid && i === lines.length - 3;
+    const sign = value < 0 ? '−' : i && i < lines.length - 1 && !subtotal && value ? '+' : '';
+    const price = subtotal || i === lines.length - 1 ? (variant()?.cap ? 'до ' : '') + priceText(value, c) : priceText(Math.abs(value), {});
     return `<div><dt>${esc(label)}</dt><dd>${sign}${esc(price)}</dd></div>`;
   }).join('');
 }
@@ -656,22 +689,27 @@ function tweenSum(to, cap) {
 }
 
 function optionLabel(a, type) {
+  if (a.negotiated) return agreed;
   if (a.pct) return `+${a.pct}%`;
   const amount = calculator.amount(a, type);
   return amount ? (amount < 0 ? '−' : '+') + rub(Math.abs(amount)) : 'Есть';
 }
 
+const keepPrices = text => text.replace(/\d+(?: \d{3})* ₽/g, value => value.replaceAll(' ', '\u00a0'));
+
 function optionHint(a, s) {
   if (s.id === 'bot' && a.id === 'subs') return 'Проверим доступ по подписке и окончание срока. Приём оплаты добавляется отдельно.';
   if (a.id === 'pay' && s.calc.opts.includes('renew')) return a.hint + ' После выбора доступно автопродление за 14 000 ₽.';
-  if (a.id === 'hero3d') return a.hint + ' Если модель уже оплачена в этом заказе, доплата 11 000 ₽.';
+  if (a.id === 'hero3d' && s.id === 'corp') return a.hint + ' При заказе вместе с сайтом компании скидка 5 000 ₽.';
   return a.hint;
 }
 
 function renderCalc() {
   const s = typeOf(), c = s.calc, v = variant(), site = calculator.site(S);
-  const { total: sum, full, notes, accountNote, term, rows, discounts, pack } = calculator.quote(S);
-  const empty = s.id === 'extras' && !sum;
+  const { total: sum, full, notes, accountNote, term, rows, discounts, pack, paid } = calculator.quote(S);
+  const catalog = S.on.has('catalog3d');
+  if (catalog) notes.push('3D для каталога по договорённости. Стоимость моделей в расчёт не входит.');
+  const empty = s.id === 'extras' && !sum && !catalog;
   if (calcTouched) $('#invalid').hidden = true;
   $('#send').disabled = $('#share').disabled = !$('#invalid').hidden || empty;
   $('#types').value = $('#invalid').hidden ? (s.id === 'redo' && S.v === 3 ? 'audit' : s.id) : '';
@@ -709,16 +747,17 @@ function renderCalc() {
     <span class="v">${item.old ? `<s class="old">${rub(item.old)}</s>` : ''}${variantPrice(item, c)}</span><span class="radio"></span></div>`).join('');
   const vis = calculator.options(S).filter(a => calculator.allowed(a.id, S));
   $('#ablock').hidden = !vis.length;
-  $('#addons').innerHTML = vis.map(a => `<div class="addon${S.on.has(a.id) ? ' on' : ''}" data-addon="${a.id}"><span class="n">${calculator.name(a, site.id)}<small>${optionHint(a, site)}</small></span>
+  $('#addons').innerHTML = vis.map(a => `${a.id === 'card3d' ? '<div class="sub model-heading">3D на сайте · один вариант</div>' : ''}<div class="addon${S.on.has(a.id) ? ' on' : ''}" data-addon="${a.id}"><span class="n">${calculator.name(a, site.id)}<small>${keepPrices(optionHint(a, site))}</small></span>
     <span class="v">${optionLabel(a, site.id)}</span><span class="sw"><i></i></span></div>`).join('');
   $('#login-count').hidden = !S.on.has('login');
   $('#logins').value = S.logins;
   const offer = $('#discounts');
   offer.hidden = !discounts.length;
   offer.textContent = (pack ? `Комплект «${pack.name}». ` : '') + discounts.map(([label, value]) => `${label} −${rub(-value)}`).join(' · ');
-  $('#previous').hidden = full <= sum;
-  $('#previous').textContent = full > sum ? rub(full) : '';
+  $('#previous').hidden = full <= sum + paid;
+  $('#previous').textContent = full > sum + paid ? rub(full) : '';
   $('#breakdown').hidden = empty;
+  $('#sum').classList.toggle('agreed', !!catalog && !sum);
   if (empty) {
     cancelAnimationFrame(tweenSum.r);
     shown = null;
@@ -727,10 +766,14 @@ function renderCalc() {
     clearTimeout(saveCalc.t);
     return;
   }
-  renderBreakdown(rows, sum, c);
-  tweenSum(sum, v?.cap);
+  renderBreakdown(rows, sum, c, catalog, paid);
+  if (catalog && !sum) {
+    cancelAnimationFrame(tweenSum.r);
+    shown = null;
+    $('#sum').textContent = agreed;
+  } else tweenSum(sum, v?.cap);
   saveCalc();
-  $('#term').textContent = term;
+  $('#term').textContent = catalog && sum ? noModels : paid ? 'К оплате · ' + term : term;
 }
 
 const ease = t => 1 - Math.pow(1 - t, 3);
@@ -785,15 +828,20 @@ function openSheet(id) {
   const rows = list => `<div class="list">${list.map(([k, v]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div>`;
   const more = [
     ...(c.unit ? [[`Сверх ${c.incl}, за ${c.each}`, '+' + rub(c.per)]] : []),
-    ...calculator.options(calculator.initial(id)).filter(a => a.id !== 'urgent' && !a.credit && a.id !== 'haspay' && a.id !== 'hascabinet' && id !== 'pack')
-      .map(a => [calculator.name(a, id) + (a.id === 'renew' ? ' (с онлайн-оплатой)' : '') + (a.id === 'login' ? ' (за каждый)' : ''), optionLabel(a, id)]),
+    ...calculator.options(calculator.initial(id)).filter(a => a.id !== 'urgent' && !a.credit && a.id !== 'haspay' && a.id !== 'hascabinet' && (id !== 'pack' || a.id.endsWith('3d')))
+      .map(a => [(a.id === 'card3d' ? 'Одна простая 3D-модель' : a.id === 'catalog3d' ? '3D для нескольких товаров' : calculator.name(a, id)) + (a.id === 'renew' ? ' (с онлайн-оплатой)' : '') + (a.id === 'login' ? ' (за каждый)' : ''), optionLabel(a, id)]),
   ];
   const notes = [];
-  if (['pack','tpl','landing','corp','shop','3d','app'].includes(id)) notes.push('Регистрацию и продление домена оплачиваете отдельно.');
-  if (['pack','landing','corp','shop','3d','app'].includes(id)) notes.push('Оформление соцсетей в стоимость сайта не входит.');
+  if (['pack','tpl','landing','corp','shop','app'].includes(id)) notes.push('Регистрацию и продление домена оплачиваете отдельно.');
+  if (['pack','landing','corp','shop','app'].includes(id)) notes.push('Оформление соцсетей в стоимость сайта не входит.');
   if (id !== 'support') notes.push('Срочность +30% после скидок за ускоряемые работы. По согласованию сократим срок на треть.');
   if (c.opts?.includes('lang') || id === 'pack') notes.push('Английская версия +20% к цене сайта, текстовых блоков и страниц без технических функций.');
-  if (c.opts?.includes('hero3d')) notes.push('Одна модель входит в заставку. Если она оплачена в этом заказе, доплата составит 11 000 ₽.');
+  if (id === 'pack' || c.opts?.includes('hero3d')) {
+    if (id === 'redo') notes.push('3D доступно при редизайне и переносе сайта.');
+    if (id === 'pack') notes.push('С 3D-заставкой «Запись» стоит 74 000 ₽, «Бюро» 97 000 ₽, «Клуб» 159 000 ₽.');
+    if (id === 'corp' || id === 'pack') notes.push('За одновременный заказ сайта компании и 3D-заставки скидка 5 000 ₽.');
+    notes.push('В заставку входит модель одного простого предмета. Сложный интерьер оценим отдельно, даже с готовыми моделями. За ту же модель, уже оплаченную в этом заказе, вычтем 4 000 ₽ после скидок и срочности.');
+  }
   if (id === 'bot') notes.push('Оплату, платный доступ и связь с сайтом или CRM подключаем только к полноценному боту. Скидка за письма с ним или ботом к сайту составляет 3 000 ₽.');
   if (id === 'extras') notes.push('Тарифы, оплата и продление вместе 37 000 ₽, с кабинетом 62 000 ₽.');
   $('#sheet-body').innerHTML = `<h2 style="margin-top:8px">${s.name}</h2><p class="pline"><b>${s.price}</b> · ${s.term}</p><p class="lead">${s.desc}</p>
@@ -801,7 +849,7 @@ function openSheet(id) {
     ${c.variants ? `<div class="sub">Варианты</div>${rows(c.variants.map(v => [`<b>${v.name}</b><br>${v.hint}<br>${v.term}`, (v.old ? `<s class="old">${rub(v.old)}</s>` : '') + variantPrice(v, c)]))}` : ''}
     ${more.length ? `<div class="sub">Дополнительно</div>${rows(more)}` : ''}
     ${s.more ? `<div class="sub">Обсудим отдельно, в расчёт не входит</div>${rows(s.more)}` : ''}
-    <p class="incl">${notes.join(' ')}</p>`;
+    <p class="incl">${keepPrices(notes.join(' '))}</p>`;
   $('#sheet').dataset.svc = id;
   $('#sheet-body').scrollTop = 0;
   $('#app').classList.add('sheet-open'); syncBack(); haptic();
@@ -826,11 +874,13 @@ const loadCalc = () => new Promise(res => {
 });
 // «Переслать расчёт»: ссылка открывает тот же расчёт у партнёра, бухгалтера, кого угодно
 function shareCalc() {
-  const s = typeOf(), sum = total();
+  const s = typeOf(), { total: sum, term, paid } = calculator.quote(S);
   const link = `https://t.me/${BOT}?startapp=${calcCode()}`;
-  const term = calcTerm();
   const name = (variant()?.name || s.name) + (calculator.volume(S).unit === 'Часов' ? ' · ' + calculator.hours(S) : '');
-  const text = `Расчёт R&A Building · ${name}, ${variant()?.cap ? 'до ' : ''}${sum ? rub(sum) : 'бесплатно'}, ${term}. По ссылке откроется с теми же настройками`;
+  const catalog = S.on.has('catalog3d');
+  const price = sum ? (variant()?.cap ? 'до ' : '') + rub(sum) : catalog ? agreed.toLowerCase() : 'бесплатно';
+  const detail = catalog ? (sum ? ' без стоимости 3D-моделей' : ' за 3D для каталога') : paid ? ' к оплате' : '';
+  const text = `Расчёт R&A Building · ${name}, ${price}${detail}, ${term}. По ссылке откроется с теми же настройками`;
   haptic();
   openTg(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
 }
@@ -1332,7 +1382,7 @@ fetch('prices.json?v=' + APP_VERSION).then(r => {
   $('#svc-list').innerHTML = PR.groups.map(g => `<div class="group">${g.name}</div>${g.ids.map(id => card(byId[id])).join('')}`).join('');
   const goals = {
     landing: 'Собрать заявки на услугу', tpl: 'Запустить сайт на шаблоне', corp: 'Представить компанию',
-    shop: 'Продавать товары', '3d': 'Показать товар в 3D', pack: 'Выбрать комплект со скидкой',
+    shop: 'Продавать товары', pack: 'Выбрать комплект со скидкой',
     bot: 'Принимать заявки в Telegram', 'ai-helper': 'Отвечать на частые вопросы',
     'ai-consultant': 'Консультировать и продавать', app: 'Управлять заказами',
     miniapp: 'Открыть сервис в Telegram', redo: 'Проверить или обновить сайт',
